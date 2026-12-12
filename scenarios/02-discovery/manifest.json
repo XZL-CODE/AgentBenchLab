@@ -1,0 +1,8 @@
+{
+  "id": "02",
+  "slug": "02-discovery",
+  "title": "探索未知系统",
+  "version": "1.0.0",
+  "minutes": 45,
+  "baseline": "Python 标准库实验接口"
+}

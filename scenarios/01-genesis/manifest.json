@@ -1,0 +1,8 @@
+{
+  "id": "01",
+  "slug": "01-genesis",
+  "title": "创造三维世界",
+  "version": "1.0.0",
+  "minutes": 60,
+  "baseline": "浏览器 JS/TS + Three.js"
+}

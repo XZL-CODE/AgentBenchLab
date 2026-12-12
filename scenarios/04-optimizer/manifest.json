@@ -1,0 +1,8 @@
+{
+  "id": "04",
+  "slug": "04-optimizer",
+  "title": "星际运输调度",
+  "version": "1.0.0",
+  "minutes": 60,
+  "baseline": "Python 单进程 + 统一模拟器"
+}
