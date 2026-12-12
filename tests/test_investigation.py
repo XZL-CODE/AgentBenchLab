@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "judges/05-investigation/verify.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scenarios/05-investigation/judge/check.py"
 BASE = """period,zone,eligible,on_time
 before,N,100,95
 before,S,400,300

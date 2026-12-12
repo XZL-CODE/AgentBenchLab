@@ -7,13 +7,13 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-JUDGE = ROOT / "judges/03-legacy"
-BASE = ROOT / "scenarios/03-legacy/public/project"
+JUDGE = ROOT / "scenarios/03-legacy/judge"
+BASE = ROOT / "scenarios/03-legacy/task/project"
 
 
 class LegacyTests(unittest.TestCase):
     def check_project(self, project, expected_exit):
-        result = subprocess.run([sys.executable, "-B", JUDGE / "verify.py", project],
+        result = subprocess.run([sys.executable, "-B", JUDGE / "check.py", project],
                                 text=True, encoding="utf-8", capture_output=True, timeout=100)
         self.assertEqual(result.returncode, expected_exit, result.stderr + result.stdout)
         report = json.loads(result.stdout)

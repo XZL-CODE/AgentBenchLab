@@ -1,13 +1,4 @@
 __pycache__/
 *.py[cod]
 .DS_Store
-.venv/
-node_modules/
-*.sqlite*
-*.db
-*.db-*
-.discovery.json
-.env
-.env.*
 /runs/
-/workspaces/

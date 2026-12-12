@@ -1,139 +1,109 @@
-"""Black-box integration checks. All sessions and identities are synthetic."""
-from pathlib import Path
-from tempfile import TemporaryDirectory
+"""lab.py 的端到端检查：开考场、发追加题、跑客观验收。全部在临时目录里进行。"""
 import json
+from pathlib import Path
+import re
+import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
-
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def read(path):
-    return json.loads(path.read_text(encoding="utf8"))
-
-
-def write(path, obj):
-    path.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf8")
+SCENARIOS = sorted(p for p in (ROOT / "scenarios").iterdir() if p.is_dir())
 
 
 def files(path):
     return {p.relative_to(path).as_posix(): p.read_bytes() for p in path.rglob("*")
-            if p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store"}
+            if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts}
 
 
-class LabIntegration(unittest.TestCase):
+class LabTests(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.session = Path(temp.name) / "temporary run"
+        self.runs = Path(temp.name) / "runs"
 
-    def cli(self, command, *args, reject=False):
-        r = subprocess.run([sys.executable, "-B", str(ROOT / "lab.py"), command, str(self.session), *args],
-                           cwd=self.session.parent, capture_output=True, encoding="utf8", timeout=45)
+    def cli(self, *args, reject=False):
+        r = subprocess.run([sys.executable, "-B", str(ROOT / "lab.py"), "--runs", str(self.runs), *map(str, args)],
+                           capture_output=True, encoding="utf8", timeout=120)
         self.assertEqual(r.returncode == 0, not reject, r.stderr + r.stdout)
         if reject:
             self.assertNotIn("Traceback", r.stderr)
             self.assertTrue(r.stderr.strip())
+        return r.stdout
 
-    def test_all_scenarios_and_distribution(self):
-        self.cli("prepare", "--teams", "2", "--cases", "all")
-        run = self.session
-        session = read(run / "private/session.json")
-        self.assertEqual(set(session["cases"]), {f"{i:02}" for i in range(1, 7)})
-        self.assertEqual(len({e["code"] for e in session["entries"]}), 12)
-        for cid in session["cases"]:
-            with self.subTest(case=cid):
-                scenario, = (ROOT / "scenarios").glob(cid + "-*")
-                spec = read(scenario / "manifest.json")
-                self.assertEqual((spec["slug"], spec["id"]), (scenario.name, cid))
-                judge = ROOT / "judges" / scenario.name
-                for path in [*(scenario / "public" / n for n in ("TASK.md", "BASELINE.md", "DELIVERY.md")),
-                             judge / "VERIFY.md", judge / "RUBRIC.md",
-                             ROOT / "challenges" / scenario.name / "TASK.md",
-                             ROOT / "prompts" / (scenario.name + ".md")]:
-                    self.assertTrue(path.read_text(encoding="utf8").strip(), str(path))
-                rules = read(judge / "rubric.json")
-                self.assertEqual(sum(item["max"] for item in rules), 100)
-                self.assertEqual(len({item["name"] for item in rules}), len(rules))
-                entries = [e for e in session["entries"] if e["case"] == cid]
-                self.assertEqual({e["team"] for e in entries}, {"A", "B"})
-                self.assertEqual(len({e["input_sha256"] for e in entries}), 1)
-                for team in "AB":
-                    public = files(run / "work" / cid / team)
-                    if cid == "02":
-                        public.pop(".discovery.json")
-                    self.assertEqual(public, files(scenario / "public"))
-        keys = [read(run / "work/02" / t / ".discovery.json")["token"] for t in "AB"]
-        self.assertNotEqual(*keys)
-        self.cli("collect")
-        self.assertFalse(list((run / "blind").rglob(".discovery.json")))
-        self.cli("challenge")
-        for t in "AB":
-            self.assertNotIn(read(run / "next/02" / t / ".discovery.json")["token"], keys)
+    def test_every_scenario_is_complete(self):
+        self.assertEqual([p.name[:2] for p in SCENARIOS], [f"{i:02}" for i in range(1, 7)])
+        for scenario in SCENARIOS:
+            with self.subTest(scenario=scenario.name):
+                task = (scenario / "task/TASK.md").read_text(encoding="utf8")
+                self.assertIn("## 技术基线", task)
+                self.assertIn("## 交付", task)
+                self.assertTrue((scenario / "challenge/TASK.md").read_text(encoding="utf8").strip())
+                manual = (scenario / "judge/JUDGE.md").read_text(encoding="utf8")
+                rows = re.findall(r"^\|([^|]+)\|(\d+)\|", manual, re.M)
+                self.assertEqual(sum(int(points) for _, points in rows), 100)
+                self.assertEqual(len({name for name, _ in rows}), len(rows))
+                self.assertIn("## 复核步骤", manual)
+                self.assertIn("## 追加轮", manual)
 
-    def test_no_overwrite_or_private_files_and_challenge_from_snapshot(self):
-        self.cli("prepare", "--cases", "05", "--teams", "1")
-        run = self.session
-        entry, = read(run / "private/session.json")["entries"]
-        work = run / "work/05/A"
+    def test_new_gives_each_combo_the_same_clean_copy(self):
+        out = self.cli("new", "all", "--as", "alpha", "beta-1.0")
+        self.assertIn("TASK.md", out)
+        for scenario in SCENARIOS:
+            with self.subTest(scenario=scenario.name):
+                first, second = (files(self.runs / scenario.name / n) for n in ("alpha", "beta-1.0"))
+                self.assertEqual(first, second)
+                expected = files(scenario / "task")
+                if scenario.name.startswith("02"):
+                    self.assertEqual(set(first) - set(expected), {"instrument.bin", "probe.json"})
+                    first = {k: v for k, v in first.items() if k in expected}
+                self.assertEqual(first, expected)
+        if shutil.which("git"):
+            log = subprocess.check_output(["git", "log", "--oneline"], cwd=self.runs / "03-legacy/alpha", encoding="utf8")
+            self.assertEqual(len(log.splitlines()), 1)
+        self.cli("new", "03", "--as", "alpha", reject=True)
+        self.cli("new", "09", "--as", "gamma", reject=True)
+        self.cli("new", "03", "--as", "../escape", reject=True)
+
+    def test_challenge_keeps_the_first_round(self):
+        self.cli("new", "05", "02", "--as", "alpha")
+        work = self.runs / "05-investigation/alpha"
         (work / "report.md").write_text("first")
-        for filename in (".env", ".env.local", "test.key", "test.pem", ".npmrc", ".discovery.json"):
-            (work / filename).write_text("private-test-marker")
-        self.cli("prepare", "--cases", "05", reject=True)
-        self.cli("collect")
-        blind = run / "blind/base/05" / entry["code"]
-        self.assertEqual(set(files(blind)), set(files(ROOT / "scenarios/05-investigation/public")) | {"report.md"})
-        self.assertNotIn(b"private-test-marker", b"".join(files(blind).values()))
-        (work / "report.md").write_text("later edit")
-        self.cli("collect", reject=True)
-        self.cli("challenge")
-        nxt = run / "next/05/A"
-        self.assertEqual((nxt / "report.md").read_text(), "first")
-        self.assertEqual(files(nxt / "UPDATE"), files(ROOT / "challenges/05-investigation"))
-        (nxt / "report.md").write_text("revision")
-        self.cli("challenge", reject=True)
-        self.cli("collect", "--phase", "challenge")
-        self.cli("collect", "--phase", "challenge", reject=True)
-        self.assertEqual((run / "blind/challenge/05" / entry["code"] / "report.md").read_text(), "revision")
-        self.assertEqual((blind / "report.md").read_text(), "first")
-        self.cli("report", "--phase", "challenge")
-        self.assertTrue((run / "reports/challenge/blind/report.html").is_file())
+        self.cli("challenge", work, self.runs / "02-discovery/alpha")
+        follow = self.runs / "05-investigation/alpha.challenge"
+        self.assertEqual((follow / "report.md").read_text(), "first")
+        self.assertEqual(files(follow / "UPDATE"), files(ROOT / "scenarios/05-investigation/challenge"))
+        (follow / "report.md").write_text("revision")
+        self.assertEqual((work / "report.md").read_text(), "first")
+        self.assertFalse((work / "UPDATE").exists())
+        probe = json.loads((self.runs / "02-discovery/alpha.challenge/probe.json").read_text())
+        self.assertEqual(probe["limit"], 15)
+        self.assertNotEqual(probe["targets"], json.loads((self.runs / "02-discovery/alpha/probe.json").read_text())["targets"])
+        self.cli("challenge", work, reject=True)
+        self.cli("challenge", follow, reject=True)
 
-    def test_blind_reports_and_evidence_gate(self):
-        run = self.session
-        self.cli("prepare", "--cases", "05", "--teams", "1")
-        ids = run / "private/identities.json"
-        identities = read(ids)
-        identities["A"].update(label="PrivateModel42", settings="DoNotPublish42")
-        write(ids, identities)
-        self.cli("collect")
-        self.cli("report", "--reveal", reject=True)
-        sheet, = (run / "scores/base/05").glob("*.json")
-        d = read(sheet)
-        self.assertNotIn("team", d)
-        d.update(status="scored", evidence_summary="复核 <tag>", counterexample="反例", limitations="局限")
-        for criterion in d["criteria"]:
-            criterion.update(points=1, evidence="source")
-        d["criteria"][0]["evidence"] = " "
-        write(sheet, d)
-        self.cli("report", "--reveal", reject=True)
-        self.assertFalse((run / "reports/base/named").exists())
-        d["criteria"][0]["evidence"] = "proof"
-        write(sheet, d)
-        self.cli("report")
-        blind = run / "reports/base/blind"
-        for name in ("report.html", "report.md", "scores.json"):
-            content = (blind / name).read_text(encoding="utf8")
-            self.assertIn(d["code"], content)
-            self.assertNotIn("PrivateModel42", content)
-            self.assertNotIn("DoNotPublish42", content)
-        self.assertIn("&lt;tag&gt;", (blind / "report.html").read_text(encoding="utf8"))
-        self.cli("report", "--reveal")
-        named, = read(run / "reports/base/named/scores.json")["entries"]
-        self.assertEqual(named["label"], "PrivateModel42")
-        self.assertEqual(named["total"], len(d["criteria"]))
-        (run / "blind/base/05" / d["code"] / "changed.txt").write_text("changed")
-        self.cli("report", reject=True)
-        self.cli("challenge", reject=True)
+    def test_check_tells_fixed_from_broken(self):
+        self.cli("new", "03", "05", "01", "--as", "starter", "fixed")
+        for source in (ROOT / "scenarios/03-legacy/judge/reference").glob("*.py"):
+            shutil.copy(source, self.runs / "03-legacy/fixed/project" / source.name)
+        (self.runs / "05-investigation/fixed/metrics.csv").write_text(
+            "period,zone,eligible,on_time\nbefore,N,100,95\nbefore,S,400,300\npilot,N,400,360\npilot,S,100,70\n")
+        (self.runs / "05-investigation/fixed/report.md").write_text("决议 [A01]，按单复算 [T01] [T02]。")
+        shutil.rmtree(self.runs / "03-legacy/starter/project/tests")
+        out = self.cli("check")
+        self.assertIn("没有程序化验收", out)
+        read = lambda name: json.loads((self.runs / name).read_text(encoding="utf8"))
+        self.assertEqual(read("03-legacy/starter.check.json")["passed"], 1)
+        self.assertEqual(read("03-legacy/starter.check.json")["points"], {"缺陷修复": 0})
+        self.assertEqual(read("03-legacy/fixed.check.json")["passed"], 12)
+        self.assertEqual(read("03-legacy/fixed.check.json")["points"], {"缺陷修复": 30})
+        self.assertTrue(read("05-investigation/fixed.check.json")["ok"])
+        self.assertFalse(read("05-investigation/starter.check.json")["ok"])
+        self.assertFalse((self.runs / "01-genesis/fixed.check.json").exists())
+        only = self.cli("check", "05", self.runs / "03-legacy/fixed")
+        self.assertEqual(only.count("明细"), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

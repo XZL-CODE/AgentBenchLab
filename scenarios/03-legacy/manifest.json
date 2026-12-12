@@ -1,8 +1,0 @@
-{
-  "id": "03",
-  "slug": "03-legacy",
-  "title": "接管离线阅读清单",
-  "version": "1.0.0",
-  "minutes": 60,
-  "baseline": "Python + SQLite"
-}
