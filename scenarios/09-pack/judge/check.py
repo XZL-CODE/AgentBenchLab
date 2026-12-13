@@ -22,7 +22,8 @@ ANCHORS = {"zlib 最高档": lambda d: zlib.compress(d, 9), "bz2 最高档": lam
            "lzma 最高档": lambda d: lzma.compress(d, preset=9 | lzma.PRESET_EXTREME), "原样存放": bytes}
 KINDS = {"log": "访问日志", "json": "JSON 记录", "csv": "传感器 CSV", "prose_zh": "中文文章", "prose_en": "英文文章",
          "code": "源代码", "sql": "SQL 导出", "records": "定长二进制记录", "image": "8 位灰度位图，宽 256",
-         "dna": "碱基序列", "utf16": "UTF-16 编码的中文", "mixed": "几种内容拼在一起", "random": "随机数据",
+         "dna": "碱基序列", "utf16": "UTF-16 编码的中文", "mixed": "几种内容拼在一起", "rgb": "24 位彩色位图，宽 128",
+         "pcm": "16 位音频采样", "ints": "递增的 32 位整数", "random": "随机数据",
          "islands": "几乎全是同一个字节", "periodic": "周期重复", "tiny": "空输入和几个字节的输入"}
 _memo = {}
 

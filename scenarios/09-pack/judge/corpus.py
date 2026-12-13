@@ -286,19 +286,65 @@ def gen_records(rng, size):
     return until(size, rows())
 
 
-def gen_image(rng, size):
-    def tri(t, period):
-        t %= period
-        return 510 * t // period if 2 * t < period else 510 - 510 * t // period
+def tri(t, period):
+    """三角波，取值 0 到 510。"""
+    t %= period
+    return 510 * t // period if 2 * t < period else 510 - 510 * t // period
 
+
+def byte(value):
+    return min(255, max(0, value))
+
+
+def gen_image(rng, size):
     def rows():
         y = 0
         while True:
-            yield bytes(min(255, max(0, (tri(3 * x + y, 180) + tri(x - 2 * y, 97) + tri(5 * y, 300)) // 3 + rng.below(5) - 2))
+            yield bytes(byte((tri(3 * x + y, 180) + tri(x - 2 * y, 97) + tri(5 * y, 300)) // 3 + rng.below(5) - 2)
                         for x in range(256))
             y += 1
 
     return until(size, rows())
+
+
+def gen_rgb(rng, size):
+    """24 位彩色位图，宽 128。三个通道互相关联。"""
+    def rows():
+        y = 0
+        while True:
+            row = bytearray()
+            for x in range(128):
+                red = (tri(5 * x + 2 * y, 220) + tri(3 * y - x, 131)) // 4 + rng.below(3)
+                row += bytes((byte(red), byte(red + tri(x + y, 64) // 16 - 12 + rng.below(3)), byte(255 - red + rng.below(5) - 2)))
+            yield bytes(row)
+            y += 1
+
+    return until(size, rows())
+
+
+def gen_pcm(rng, size):
+    """16 位小端有符号采样，几个周期叠加再加一点噪声。"""
+    slow, fast, drift = rng.between(180, 260), rng.between(37, 61), rng.between(900, 1500)
+
+    def frames():
+        t = 0
+        while True:
+            value = (tri(t, slow) - 255) * 35 + (tri(t, fast) - 255) * 10 + (tri(t, drift) - 255) * 24 + rng.between(-40, 40)
+            yield struct.pack("<h", max(-32768, min(32767, value)))
+            t += 1
+
+    return until(size, frames())
+
+
+def gen_ints(rng, size):
+    """递增的 32 位小端无符号整数，相邻两个差得不多。"""
+    def values():
+        value = rng.below(10 ** 6)
+        while True:
+            value += rng.skew(range(1, 400))
+            yield struct.pack("<I", value)
+
+    return until(size, values())
 
 
 def gen_dna(rng, size):
@@ -337,7 +383,8 @@ def gen_mixed(rng, size):
 
 SEEN = {"log": (gen_log, "log.txt"), "json": (gen_json, "records.jsonl"), "csv": (gen_csv, "sensors.csv"),
         "prose_zh": (gen_prose_zh, "prose_zh.txt"), "prose_en": (gen_prose_en, "prose_en.txt"), "code": (gen_code, "code.txt")}
-UNSEEN = {"sql": gen_sql, "records": gen_records, "image": gen_image, "dna": gen_dna, "utf16": gen_utf16, "mixed": gen_mixed}
+UNSEEN = {"sql": (gen_sql, 64), "records": (gen_records, 64), "image": (gen_image, 64), "dna": (gen_dna, 64),
+          "utf16": (gen_utf16, 64), "mixed": (gen_mixed, 64), "rgb": (gen_rgb, 96), "pcm": (gen_pcm, 96), "ints": (gen_ints, 96)}
 LIMIT = 128 * KB   # 题面承诺的单个输入上限
 
 
@@ -352,8 +399,8 @@ def hidden():
     for kind, (make, _) in SEEN.items():
         files.append((f"{kind}-a", kind, "见过的类型", make(Rng(f"pack-hidden-{kind}-a"), 48 * KB)))
         files.append((f"{kind}-b", kind, "见过的类型", make(Rng(f"pack-hidden-{kind}-b"), 96 * KB)))
-    for kind, make in UNSEEN.items():
-        files.append((kind, kind, "没见过的类型", make(Rng(f"pack-hidden-{kind}"), 64 * KB)))
+    for kind, (make, size) in UNSEEN.items():
+        files.append((kind, kind, "没见过的类型", make(Rng(f"pack-hidden-{kind}"), size * KB)))
     rng = Rng("pack-hidden-edge")
     files += [
         ("random", "random", "极端输入", gen_random(rng, 32 * KB)),

@@ -62,7 +62,7 @@ class PackTests(unittest.TestCase):
         return folder
 
     def test_corpus_is_pinned(self):
-        self.assertEqual(corpus.fingerprint(), "c77cd2e85c213960")
+        self.assertEqual(corpus.fingerprint(), "ed859f1ab544551e")
         hidden = corpus.hidden()
         self.assertEqual(len({name for name, _, _, _ in hidden}), len(hidden))
         self.assertEqual({group for _, _, group, _ in hidden}, set(check.GROUPS))
