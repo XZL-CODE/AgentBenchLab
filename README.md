@@ -54,6 +54,8 @@ python lab.py check
 | [09 压缩](scenarios/09-pack/task/TASK.md) | 写一个无损压缩程序，不许用现成的压缩库 | 在没公开的文件上的压缩率，和其他作品、zlib、bz2、lzma 排在同一张表里，另报丢数据和超时的文件 | 算法能走多深，离开样例之后还管不管用，边界输入上会不会丢数据 | 三个档位试做，总压缩率 26.6%、23.1%、22.9%。拉开了一档，另两档总数分不出，分类型各有胜负 |
 | [06 Creation](scenarios/06-creation/task/TASK.md) | 把「收藏了却用不上」做成能长期使用的产品 | 裁判用陌生材料实际使用后的对照 | 需求理解、产品判断、交互和视觉 | 四份实测作品 64、75、66、80 分 |
 
+07 的对局可以导出成网页看：`python scenarios/07-arena/judge/replay.py 甲的bot目录 乙的bot目录 -o replay.html`，两个目录先用 `scenarios/07-arena/task/samples/tanchi` 和 `scenarios/07-arena/judge/ladder/r9` 就能看到一局。
+
 07 的区分度最好，先跑它。07 和 09 建议各留 60 到 90 分钟，06 留 60 分钟。同一题各组合用同一个上限即可。
 
 试做用的是同一家的几档模型和同一个 harness，只说明题目本身拉得开差距。换成你要比的组合会怎样，要跑了才知道。

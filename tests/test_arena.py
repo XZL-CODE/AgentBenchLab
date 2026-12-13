@@ -171,5 +171,24 @@ class JudgeTests(unittest.TestCase):
             self.assertTrue((update / "TASK.md").is_file())
 
 
+class ReplayTests(unittest.TestCase):
+    def test_replay_page_holds_the_whole_game(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp) / "replay.html"
+            done = subprocess.run([sys.executable, "-B", str(SCENARIO / "judge/replay.py"), str(SCENARIO / "task/samples/tanchi"),
+                                   str(SCENARIO / "task/samples/sanbing"), "--seed", "7", "-o", str(out)],
+                                  capture_output=True, encoding="utf8", timeout=120)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            page = out.read_text(encoding="utf8")
+            data = json.loads(page.split("const DATA = ", 1)[1].split(";\nconst NS", 1)[0])
+            self.assertEqual(data["names"], ["tanchi", "sanbing"])
+            self.assertEqual(data["frames"][0]["turn"], 0)
+            self.assertEqual(len(data["frames"]), data["frames"][-1]["turn"] + 1)
+            self.assertTrue(any(frame["orders"][0] for frame in data["frames"]))
+            self.assertIn("获胜", data["verdict"])
+            self.assertNotIn("http://", page.replace("http://www.w3.org/2000/svg", ""))
+            self.assertNotIn("https://", page)
+
+
 if __name__ == "__main__":
     unittest.main()
