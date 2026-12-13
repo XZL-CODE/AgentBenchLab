@@ -33,7 +33,8 @@ class LabTests(unittest.TestCase):
         return r.stdout
 
     def test_every_scenario_is_complete(self):
-        self.assertEqual([p.name[:2] for p in SCENARIOS], [f"{i:02}" for i in range(1, 7)])
+        self.assertEqual([p.name[:2] for p in SCENARIOS], [f"{i:02}" for i in range(1, len(SCENARIOS) + 1)])
+        self.assertGreaterEqual(len(SCENARIOS), 7)
         for scenario in SCENARIOS:
             with self.subTest(scenario=scenario.name):
                 task = (scenario / "task/TASK.md").read_text(encoding="utf8")
@@ -41,11 +42,14 @@ class LabTests(unittest.TestCase):
                 self.assertIn("## 交付", task)
                 self.assertTrue((scenario / "challenge/TASK.md").read_text(encoding="utf8").strip())
                 manual = (scenario / "judge/JUDGE.md").read_text(encoding="utf8")
+                self.assertIn("## 追加轮", manual)
+                if scenario.name[:2] >= "07":   # 07、08 不设百分制，报战绩和各级阶梯的数量
+                    self.assertTrue((scenario / "judge/check.py").is_file())
+                    continue
                 rows = re.findall(r"^\|([^|]+)\|(\d+)\|", manual, re.M)
                 self.assertEqual(sum(int(points) for _, points in rows), 100)
                 self.assertEqual(len({name for name, _ in rows}), len(rows))
                 self.assertIn("## 复核步骤", manual)
-                self.assertIn("## 追加轮", manual)
 
     def test_new_gives_each_combo_the_same_clean_copy(self):
         out = self.cli("new", "all", "--as", "alpha", "beta-1.0")
@@ -63,7 +67,7 @@ class LabTests(unittest.TestCase):
             log = subprocess.check_output(["git", "log", "--oneline"], cwd=self.runs / "03-legacy/alpha", encoding="utf8")
             self.assertEqual(len(log.splitlines()), 1)
         self.cli("new", "03", "--as", "alpha", reject=True)
-        self.cli("new", "09", "--as", "gamma", reject=True)
+        self.cli("new", "99", "--as", "gamma", reject=True)
         self.cli("new", "03", "--as", "../escape", reject=True)
 
     def test_challenge_keeps_the_first_round(self):

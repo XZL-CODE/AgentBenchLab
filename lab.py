@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""AgentBenchLab：开考场、发追加题、跑客观验收。只用 Python 标准库。"""
+"""AgentBenchLab：开考场、发追加题、跑客观验收和对打。只用 Python 标准库。"""
 import argparse
 import importlib.util
 import json
@@ -131,6 +131,12 @@ def check(args):
         out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         marks = "　".join(f"{k} {v}" for k, v in result["points"].items())
         print(f"{label}　{result['summary']}" + (f"\n  公式分：{marks}" if marks else "") + f"\n  明细：{out}")
+    # 有的题要把同题的全部作品放在一起比，例如 07 的两两对打。只检查其中一份时也把全场重排一遍。
+    for slug in sorted({folder.parent.name for folder in folders}):
+        module = judge(slug)
+        if hasattr(module, "league"):
+            everyone = [p for p in sorted((args.runs / slug).glob("*")) if (p / "TASK.md").is_file()]
+            print(f"\n{slug} 全场对比\n" + module.league(everyone, args.runs / slug))
 
 
 def main():
