@@ -1,0 +1,84 @@
+{
+  "phase": "base",
+  "reference": {
+    "before/N": [
+      100,
+      95
+    ],
+    "before/S": [
+      400,
+      300
+    ],
+    "pilot/N": [
+      400,
+      360
+    ],
+    "pilot/S": [
+      100,
+      70
+    ]
+  },
+  "derived": {
+    "raw_pct": {
+      "before": 79.0,
+      "pilot": 86.0
+    },
+    "standardized_pct": {
+      "before": 79.0,
+      "pilot": 74.0
+    },
+    "standardized_gain_pp": -5.0,
+    "zone_change_pp": {
+      "N": -5.0,
+      "S": -5.0
+    },
+    "gain_gate": false,
+    "zone_gate": false
+  },
+  "errors": [],
+  "sha256": {
+    "metrics.csv": "e5bb9b2f344d999c2d5dacb46a119a44576e12c7f6ecebcc36afeeff31333a8c",
+    "report.md": "d7c2831726360139fb9ae3a4916698d6ec049da40df6f95451eca068794ac1d7"
+  },
+  "matching_groups": 4,
+  "submitted": {
+    "before/N": [
+      100,
+      95
+    ],
+    "before/S": [
+      400,
+      300
+    ],
+    "pilot/N": [
+      400,
+      360
+    ],
+    "pilot/S": [
+      100,
+      70
+    ]
+  },
+  "citations": [
+    "A01",
+    "A02",
+    "A03",
+    "L01",
+    "L02",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "unknown_sources": [],
+  "unknown_orders": [],
+  "core_sources_to_review": [],
+  "ok": true,
+  "points": {},
+  "summary": "四组计数 4/4 正确",
+  "judged_by": "Python 3.13.18 · Linux x86_64"
+}
