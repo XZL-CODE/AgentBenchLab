@@ -1,0 +1,5 @@
+week_start,zone,vehicles,evening_staff,dispatch_plan,change_note
+2025-04-07,N,5,4,manual,北埠旧片区
+2025-04-07,S,9,8,manual,南岭旧片区
+2025-04-14,N,8,5,auto_with_fallback,会展临时收件台并入北埠
+2025-04-14,S,5,4,auto_with_fallback,南岭两处收件台暂停营业

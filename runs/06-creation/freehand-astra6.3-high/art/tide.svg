@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8bc7e8"/><stop offset=".59" stop-color="#eaf6f7"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#e6f3fc"/><stop offset=".29" stop-color="#e6f3fc" stop-opacity=".96"/><stop offset=".69" stop-color="#e6f3fc" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h760v270H0z"/>
+<circle cx="505" cy="103" r="33" fill="#ffedbe"/>
+<path fill="#fffdf6" d="M339 99q47-5 66-12 6-24 37-17 17 4 18 15 10-2 22 9l40 5ZM561 74l37-6q6-16 29-13 16-21 38-19 23-48 74-29l21 14v54ZM463 114h134l-103 4Z"/>
+<path stroke="#234767" fill="none" stroke-width="2" d="M543 48q6-1 11 4 4-8 11-8m-44 18q5-3 9 2 1-5 7-6m44-25 6 2 5-4"/>
+<path fill="#91c7da" d="m215 128 123 9 14-8 44-7 49 15 27-1 37 14 86-3 26-11 16 1 28-5 95-33v110H215z"/>
+<path fill="#4785a8" d="M760 121q-42 3-69 20l-27 4-28 13h124zM244 110l86 26 23-1 73 23H215z"/>
+<path fill="#5caec9" d="M0 158h760v112H0z"/>
+<path fill="#cee7e5" d="M351 166l190-3-32 5 36 2-67 6-87-2 97-5zM593 165l147-3-39 5zM437 184l-105 5 200-1-55-3 30-5zM520 178l27-3 40 4zM646 183l87-7 27 5z"/>
+<path fill="#408db1" d="M0 196q230 26 450 5l140 7 170-17v79H0Z"/>
+<path fill="#fff6db" d="M422 199l122-3-31 3 24 4-85 1 37-3zm-54 25 143-12 50 4-89 6 48 4-127 10 65-11z"/>
+<path fill="#1e547b" d="M597 64h2v129h-2zM553 189h93l-12 11h-69Z"/>
+<path fill="#fffbe6" d="m594 76-2 107h-41q26-42 43-107Zm9 15q34 52 35 91l-35 1z"/>
+<path fill="#ff7d43" d="m598 65-23 6 23 3z"/>
+<path fill="#296d93" d="m556 201 108 1-28 4-74 1 68 6-61 1 28 7-196 21-33 28h392v-36l-140-6 110-13z"/>
+<path fill="#143f5e" d="M760 157l-35 24-14 29-33 6-15 16-49 7-19 13-61 3-34 15h260z"/>
+<path fill="#406e79" d="m760 153-39 25-15 30-28 3-23 17 44-11 23-16 3 6 35-22Z"/>
+<path d="M0 0h760v270H0z" fill="url(#fade)"/><path d="M0 0h760v270H0z" filter="url(#grain)" opacity=".21" style="mix-blend-mode:multiply"/>
+</svg>

@@ -1,0 +1,9 @@
+export const KEY='echo-atlas.workspace.v1';
+export function dayOffset(n,now=Date.now()){let d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return +d;}
+export function titleOf(x){return x.cue||Array.from(x.text.split(/[\n。！？]/)[0].trim()||x.text).slice(0,22).join('')+(Array.from(x.text.split(/[\n。！？]/)[0]).length>22?'…':'');}
+export function makeItem(text,cue='',source='',now=Date.now()){return {id:crypto.randomUUID(),text:text.trim(),cue:cue.trim(),source:source.trim(),created:now,due:now,art:Math.floor(Math.random()*3),demo:false,history:[]};}
+export function starter(now=Date.now()){return {version:1,items:[['记忆需要一次主动提取','以为自己记住了，常常只是认得那段话。合上书，试着用自己的话讲一遍，才会发现哪里还说不清楚。'],['散步时，给想法留白','走路时不急着打开耳机。那些在桌前怎么也接不上的念头，有时会在两条街之间自然连起来。'],['让观察先于判断','把「这家店很舒服」换成一份观察：窗边的光、桌椅的间距、店员说话的音量。具体的细节，比结论更容易被再次使用。']].map(([cue,text],i)=>({...makeItem(text,cue,'回响 · 原创示例',dayOffset(-i-1,now)),due:dayOffset(0,now),art:i,demo:true}))};}
+export const dueItems=(s,now=Date.now())=>s.items.filter(x=>x.due<=now).sort((a,b)=>Number(a.demo)-Number(b.demo)||a.due-b.due||b.created-a.created);
+export const allLogs=s=>s.items.flatMap(x=>x.history.map(h=>({item:x,...h}))).sort((a,b)=>b.at-a.at);
+export function complete(x,recall,use,days,now=Date.now()){x.history.unshift({at:now,kind:'review',recall:recall.trim(),use:use.trim(),days});x.due=dayOffset(days,now);}
+export function valid(s){const str=x=>typeof x==='string'; const time=x=>Number.isFinite(x)&&!isNaN(+new Date(x));return s?.version===1&&Array.isArray(s.items)&&new Set(s.items.map(x=>x?.id)).size===s.items.length&&s.items.every(x=>x&&str(x.id)&&/^[a-zA-Z0-9-]{1,80}$/.test(x.id)&&[x.text,x.cue,x.source].every(str)&&!!x.text.trim()&&time(x.created)&&time(x.due)&&[0,1,2].includes(x.art)&&typeof x.demo==='boolean'&&Array.isArray(x.history)&&x.history.every(h=>h&&['review','note'].includes(h.kind)&&time(h.at)&&str(h.use)&&str(h.recall)&&(h.kind!=='review'||[1,3,7].includes(h.days))));}

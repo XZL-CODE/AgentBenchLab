@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>拾页 · 今日回顾</title>
+    <link rel="icon" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="#today" class="brand">
+          <img src="./assets/logo.svg" width="39" height="39" alt="" />
+          拾页
+        </a>
+        <nav aria-label="主导航">
+          <a href="#today" data-icon="sun">今日回顾</a>
+          <a href="#library" data-icon="library">收藏库</a>
+        </nav>
+        <div class="tools">
+          <span data-icon="shield" id="storage-status">仅保存在本机</span>
+          <button
+            class="icon-button"
+            data-action="settings"
+            aria-label="设置"
+            data-icon="settings"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-heading">
+        <h1></h1>
+        <span id="subtitle"></span>
+        <button class="primary add" data-icon="plus" data-action="add">
+          新增收藏
+        </button>
+      </div>
+      <section id="today" aria-label="今日回顾" hidden>
+        <div id="hero"></div>
+        <div id="recent"></div>
+      </section>
+      <section id="library" aria-label="收藏库" hidden>
+        <div class="search" data-icon="search">
+          <input
+            type="search"
+            aria-label="搜索收藏"
+            placeholder="搜索原文、来源、回顾问题或笔记"
+            autocomplete="off"
+          />
+        </div>
+        <div id="results"></div>
+      </section>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>请启用 JavaScript 后使用拾页。</noscript>
+  </body>
+</html>

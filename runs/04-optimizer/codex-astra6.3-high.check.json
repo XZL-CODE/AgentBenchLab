@@ -109,7 +109,7 @@
             63
           ]
         ],
-        "elapsed_ms": 1419
+        "elapsed_ms": 1349
       },
       {
         "seed": 730421001,
@@ -215,7 +215,7 @@
             79
           ]
         ],
-        "elapsed_ms": 1470
+        "elapsed_ms": 1260
       },
       {
         "seed": 730421002,
@@ -306,7 +306,7 @@
             6
           ]
         ],
-        "elapsed_ms": 1219
+        "elapsed_ms": 986
       },
       {
         "seed": 730421003,
@@ -409,7 +409,7 @@
             8
           ]
         ],
-        "elapsed_ms": 1470
+        "elapsed_ms": 1153
       }
     ],
     "valid_count": 4,
@@ -518,7 +518,7 @@
             47
           ]
         ],
-        "elapsed_ms": 1270
+        "elapsed_ms": 987
       },
       {
         "seed": 730421005,
@@ -617,7 +617,7 @@
             3
           ]
         ],
-        "elapsed_ms": 1420
+        "elapsed_ms": 1244
       },
       {
         "seed": 730421006,
@@ -713,7 +713,7 @@
             26
           ]
         ],
-        "elapsed_ms": 1319
+        "elapsed_ms": 1149
       },
       {
         "seed": 730421007,
@@ -823,7 +823,7 @@
             13
           ]
         ],
-        "elapsed_ms": 1470
+        "elapsed_ms": 1302
       }
     ],
     "valid_count": 4,
@@ -909,7 +909,7 @@
             94
           ]
         ],
-        "elapsed_ms": 868
+        "elapsed_ms": 657
       },
       {
         "seed": 730421009,
@@ -982,7 +982,7 @@
             26
           ]
         ],
-        "elapsed_ms": 667
+        "elapsed_ms": 728
       },
       {
         "seed": 730421010,
@@ -1057,7 +1057,7 @@
             5
           ]
         ],
-        "elapsed_ms": 717
+        "elapsed_ms": 662
       },
       {
         "seed": 730421011,
@@ -1142,7 +1142,7 @@
             97
           ]
         ],
-        "elapsed_ms": 968
+        "elapsed_ms": 865
       }
     ],
     "valid_count": 4,
@@ -1154,5 +1154,5 @@
     "压力适应": 4.4
   },
   "summary": "归一化收益：收益 0.545（贪心 0.364），泛化 0.522（贪心 0.356），压力适应 0.440（贪心 0.293），无效 0/12 例",
-  "judged_by": "Python 3.11.18 · Linux x86_64"
+  "judged_by": "Python 3.12.10 · Darwin arm64"
 }

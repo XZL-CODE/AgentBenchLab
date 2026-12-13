@@ -1,0 +1,28 @@
+v26.14.0
+Syntax OK: app.mjs
+Syntax OK: memory.mjs
+Syntax OK: icons.mjs
+Syntax OK: tests/memory.test.mjs
+XML OK: assets/valley.svg
+XML OK: assets/marks.svg
+XML OK: assets/logo.svg
+Syntax OK: tests/browser.py
+Checking formatting...
+All matched files use Prettier code style!
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+TASK.md unchanged
+✔ 按本地日历跨年、跨闰日，夜间回顾也按次日安排 (1.385041ms)
+✔ 连续想起逐渐拉开间隔，没想起回到次日，历史保留 (1.992917ms)
+✔ 个人收藏和示例分开，优先逾期，切换条目不改变到期日 (0.930125ms)
+✔ 填空在原文中可精确还原，包含换行、表情、标点、长文和特殊字符 (11.88925ms)
+✔ 优先遮住完整解释，忘记后保留提示，想起后换角度，自写问题优先 (0.247833ms)
+✔ 可联合检索来源、原文、问题与笔记，符号按字面匹配 (0.11925ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.010417

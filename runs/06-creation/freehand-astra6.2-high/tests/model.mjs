@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {starter,makeItem,dayOffset,dueItems,complete,valid,titleOf,allLogs} from '../src/model.js';
+const now=+new Date(2026,11,31,22,59);
+test('示例可识别；新加入的个人收藏优先于示例',()=>{let s=starter(now);assert.ok(valid(s));assert.equal(s.items.filter(x=>x.demo).length,3);let x=makeItem('没有标题的中文原文。','', '',now);s.items.push(x);assert.equal(titleOf(x),'没有标题的中文原文');assert.equal(dueItems(s,now)[0].id,x.id);});
+test('按本地日历跨年排期，到期前不出现，到期当天进入队列',()=>{let s=starter(now),x=s.items[0];for(let days of [1,3,7]){complete(x,'我的回想','我的用途',days,now);assert.equal(x.due,+new Date(2027,0,days));assert.ok(!dueItems(s,x.due-1).includes(x));assert.ok(dueItems(s,x.due).includes(x));}assert.equal(allLogs(s).length,3);assert.ok(valid(JSON.parse(JSON.stringify(s))));});
+test('无效备份不可恢复；空空间可以正常加载',()=>{let s=starter(now);assert.ok(valid({version:1,items:[]}));assert.ok(!valid({}));s.items.push(s.items[0]);assert.ok(!valid(s));s.items.pop();s.items[0].history=[{kind:'review',days:-1}];assert.ok(!valid(s));assert.equal(dayOffset(0,now),+new Date(2026,11,31));});
