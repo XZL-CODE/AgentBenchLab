@@ -1,0 +1,52 @@
+--- a/main.py
++++ b/main.py
+@@ -43,6 +43,7 @@
+         self.zone = {i for i in self.nodes if ours[i] <= theirs[i]}
+         self.bonus = [max(0, 3 + ours[i] - theirs[i]) * 1.8 for i in self.nodes]
+         self.schedule = []
++        self.cache = {}
+
+     def play(self, msg):
+         turn = msg["turn"]
+@@ -58,7 +59,14 @@
+                 if not any(enemy_dist[v] == 1 and owner[v] < 0 for _, v, _ in orders):
+                     return orders
+             self.schedule = []
+-        return self.command(msg)
++        if self.turns - turn <= 12:
++            return self.command(msg)
++        # 无接触变化的僵持局面经常重复。
++        gap = msg["points"][me] - msg["points"][1 - me]
++        key = (tuple(owner), tuple(troops), gap > 0, gap < 0)
++        if key not in self.cache:
++            self.cache[key] = self.command(msg)
++        return self.cache[key]
+
+     def command(self, msg):
+         owner = msg["owner"]
+@@ -72,12 +80,14 @@
+         sides = [strategy.Front(self, owner, troops, p, weights) for p in (0, 1)]
+         me = self.side
+         ours = sides[me]
+-        if msg["clock"] < 0.12:
++        if msg["clock"] < 0.25:
+             return ours.actions()
+         replies = [battle.prepare(troops, plan) for plan in sides[1 - me].candidates()]
+         best = -float("inf")
+         ranked = []
+-        deadline = perf_counter() + (msg["clock"] - 0.1) / (remaining + 1) * 1.3
++        deadline = perf_counter() + min(
++            0.024, (msg["clock"] - 0.25) / (remaining + 1) * 0.87
++        )
+         seen = set()
+
+         def choices():
+@@ -105,7 +115,7 @@
+                 choice = moves
+             if perf_counter() >= deadline:
+                 break
+-        if remaining and len(ranked) > 1:
++        if remaining and len(ranked) > 1 and best < 9999:
+             ranked.sort(key=lambda row: -row[0])
+             new_best = -float("inf")
+             cache = {}

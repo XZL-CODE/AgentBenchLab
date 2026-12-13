@@ -1,0 +1,3 @@
+experiments/deep 对 experiments/joint：2 局  胜 0  平 0  负 2  （占领大本营获胜 0，大本营失守 2）
+  experiments/deep：出错 0 局，非法指令 0 条，单局最长思考 0.80s / 2.0s
+  experiments/joint：出错 0 局，非法指令 0 条，单局最长思考 0.86s / 2.0s

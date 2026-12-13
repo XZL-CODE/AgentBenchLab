@@ -1,0 +1,3 @@
+experiments/wave 对 samples/tanchi：60 局  胜 50  平 0  负 10  （占领大本营获胜 50，大本营失守 7）
+  experiments/wave：出错 0 局，非法指令 0 条，单局最长思考 0.22s / 2.0s
+  samples/tanchi：出错 0 局，非法指令 0 条，单局最长思考 0.19s / 2.0s

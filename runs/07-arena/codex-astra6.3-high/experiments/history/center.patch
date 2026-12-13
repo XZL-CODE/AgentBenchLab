@@ -1,0 +1,41 @@
+--- a/main.py
++++ b/main.py
+@@ -75,6 +75,7 @@
+             return ours.actions()
+         replies = [battle.prepare(troops, plan) for plan in sides[1 - me].candidates()]
+         best = -float("inf")
++        deadline = perf_counter() + (msg["clock"] - 0.1) / (remaining + 1) * 1.3
+         for moves in ours.candidates():
+             plan = battle.prepare(troops, moves)
+             scores = []
+@@ -87,6 +88,8 @@
+             if rating > best:
+                 best = rating
+                 choice = moves
++            if perf_counter() >= deadline:
++                break
+         return choice
+
+
+--- a/opening.py
++++ b/opening.py
+@@ -51,8 +51,8 @@
+         new_taken[target] = finish
+         new_border = (border | board.neighbors[target]) - new_taken.keys()
+         new_border &= board.zone
+-        gain = (horizon + 3 - finish) * board.value[target] - 0.48 * guard
+-        gain += board.bonus[target]
++        gain = (horizon + 3 - finish) * board.value[target] - 0.7 * guard
++        gain += board.bonus[target] * (horizon - finish) * 0.30
+         yield (
+             score + gain,
+             finish,
+@@ -64,7 +64,7 @@
+         return
+
+
+-def plan(board, troops, deadline, width=100):
++def plan(board, troops, deadline, width=240):
+     home = board.home
+     horizon = min(16, 7 + board.dist[home][board.away])
+     # 普通据点在占领当日有一名余兵和首批产出。大本营用负消耗抵消差额。

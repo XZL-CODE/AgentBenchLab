@@ -1,0 +1,11 @@
+--- a/main.py
++++ b/main.py
+@@ -95,7 +95,7 @@
+                 outcome = battle.step(self, owner, troops, first, second)
+                 value = battle.score(self, outcome, gap, remaining)
+                 scores.append(-value if me else value)
+-            rating = min(scores) * 0.4 + sum(scores) / len(scores) * 0.6
++            rating = min(scores) * 0.82 + sum(scores) / len(scores) * 0.18
+             if rating > best:
+                 best = rating
+                 choice = moves

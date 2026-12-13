@@ -1,0 +1,11 @@
+--- a/main.py
++++ b/main.py
+@@ -54,7 +54,7 @@
+         enemy_dist = distances(self.adj, [i for i in self.nodes if owner[i] == 1 - me])
+         if turn < len(self.schedule):
+             orders = self.schedule[turn]
+-            if all(enemy_dist[i] > 1 for i in self.nodes if owner[i] == me):
++            if all(enemy_dist[i] > 2 for i in self.nodes if owner[i] == me):
+                 if not any(enemy_dist[v] == 1 and owner[v] < 0 for _, v, _ in orders):
+                     return orders
+             self.schedule = []

@@ -1,0 +1,2162 @@
+[
+ {
+  "seed": 10,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1841,
+   1841
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.588,
+   0.873
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 10,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1841,
+   1841
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.867,
+   1.573
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 11,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 27,
+  "points": [
+   543,
+   541
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.426,
+   0.348
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 11,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 25,
+  "points": [
+   482,
+   490
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.317,
+   0.39
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 12,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 27,
+  "points": [
+   568,
+   383
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.412,
+   0.309
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 12,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 39,
+  "points": [
+   654,
+   866
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.455,
+   0.628
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 13,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 32,
+  "points": [
+   603,
+   496
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.541,
+   0.467
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 13,
+  "winner": 1,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2075,
+   2080
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.272,
+   1.858
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 14,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 37,
+  "points": [
+   842,
+   722
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.607,
+   0.478
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 14,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 48,
+  "points": [
+   1009,
+   1124
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.583,
+   0.81
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 15,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 27,
+  "points": [
+   384,
+   324
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.413,
+   0.237
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 15,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 22,
+  "points": [
+   259,
+   325
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.19,
+   0.333
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 16,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2262,
+   2262
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.137,
+   0.675
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 16,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2262,
+   2262
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.676,
+   1.135
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 17,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 43,
+  "points": [
+   1012,
+   817
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.711,
+   0.644
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 17,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 49,
+  "points": [
+   968,
+   1163
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.745,
+   0.822
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 18,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1378,
+   1378
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.387,
+   0.729
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 18,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1378,
+   1378
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.648,
+   1.441
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 19,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 44,
+  "points": [
+   1036,
+   1095
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.734,
+   0.609
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 19,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 31,
+  "points": [
+   742,
+   661
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.435,
+   0.506
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 20,
+  "winner": 0,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2034,
+   2030
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.747,
+   1.08
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 20,
+  "winner": 1,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2030,
+   2034
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.057,
+   1.745
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 21,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   178,
+   176
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.219,
+   0.163
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 21,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 15,
+  "points": [
+   165,
+   161
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.153,
+   0.207
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 22,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1543,
+   1543
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.389,
+   0.756
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 22,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1543,
+   1543
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.7,
+   1.604
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 23,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1656,
+   1656
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.786,
+   0.978
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 23,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1656,
+   1656
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.96,
+   1.779
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 24,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2182,
+   2182
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.837,
+   1.127
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 24,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 28,
+  "points": [
+   591,
+   413
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.371,
+   0.418
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 25,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 39,
+  "points": [
+   718,
+   524
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.63,
+   0.399
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 25,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 42,
+  "points": [
+   626,
+   806
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.394,
+   0.664
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 26,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 90,
+  "points": [
+   1986,
+   1856
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.58,
+   0.932
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 26,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 40,
+  "points": [
+   750,
+   799
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.427,
+   0.64
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 27,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 27,
+  "points": [
+   471,
+   298
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.363,
+   0.162
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 27,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 17,
+  "points": [
+   144,
+   313
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.082,
+   0.193
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 28,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 24,
+  "points": [
+   442,
+   299
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.354,
+   0.249
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 28,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 24,
+  "points": [
+   437,
+   298
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.276,
+   0.332
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 29,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 34,
+  "points": [
+   577,
+   876
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.528,
+   0.525
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 29,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 34,
+  "points": [
+   575,
+   881
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.496,
+   0.55
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 30,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 24,
+  "points": [
+   389,
+   258
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.336,
+   0.159
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 30,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   198,
+   332
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.125,
+   0.266
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 31,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 40,
+  "points": [
+   733,
+   960
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.689,
+   0.647
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 31,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 40,
+  "points": [
+   1002,
+   750
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.653,
+   0.672
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 32,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 25,
+  "points": [
+   446,
+   520
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.407,
+   0.347
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 32,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 26,
+  "points": [
+   467,
+   557
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.38,
+   0.436
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 33,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 27,
+  "points": [
+   353,
+   464
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.478,
+   0.46
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 33,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 34,
+  "points": [
+   607,
+   484
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.574,
+   0.612
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 34,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1851,
+   1851
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.371,
+   0.815
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 34,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1851,
+   1851
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.77,
+   1.644
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 35,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 26,
+  "points": [
+   593,
+   437
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.463,
+   0.424
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 35,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 27,
+  "points": [
+   435,
+   630
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.448,
+   0.479
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 36,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1352,
+   1352
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.66,
+   0.837
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 36,
+  "winner": 0,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1349,
+   1348
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.803,
+   1.582
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 37,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   311,
+   275
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.317,
+   0.19
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 37,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 24,
+  "points": [
+   359,
+   364
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.213,
+   0.362
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 38,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 43,
+  "points": [
+   911,
+   712
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.742,
+   0.6
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 38,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 38,
+  "points": [
+   602,
+   804
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.482,
+   0.661
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 39,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 64,
+  "points": [
+   1639,
+   1741
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.125,
+   1.061
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 39,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 40,
+  "points": [
+   1005,
+   934
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.627,
+   0.668
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 40,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 22,
+  "points": [
+   357,
+   235
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.358,
+   0.174
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 40,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 22,
+  "points": [
+   219,
+   362
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.189,
+   0.359
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 41,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 32,
+  "points": [
+   513,
+   363
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.524,
+   0.298
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 41,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 33,
+  "points": [
+   544,
+   414
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.379,
+   0.529
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 42,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1359,
+   1359
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.73,
+   0.817
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 42,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1175,
+   1175
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.304,
+   0.807
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 43,
+  "winner": 1,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2373,
+   2375
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.91,
+   1.054
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 43,
+  "winner": 0,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2375,
+   2373
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.087,
+   1.915
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 44,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2267,
+   2267
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.729,
+   0.957
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 44,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   2267,
+   2267
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.936,
+   1.772
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 45,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 40,
+  "points": [
+   726,
+   960
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.652,
+   0.65
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 45,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 27,
+  "points": [
+   425,
+   609
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.395,
+   0.437
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 46,
+  "winner": 0,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1848,
+   1847
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   1.466,
+   0.689
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 46,
+  "winner": 1,
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   1848,
+   1850
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.661,
+   1.405
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 47,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 30,
+  "points": [
+   526,
+   355
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.498,
+   0.392
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 47,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 26,
+  "points": [
+   430,
+   306
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.368,
+   0.416
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 48,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   993,
+   993
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.863,
+   0.445
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 48,
+  "winner": "draw",
+  "reason": "回合用完",
+  "turns": 100,
+  "points": [
+   993,
+   993
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.417,
+   0.838
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 49,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   511,
+   330
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.312,
+   0.276
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 49,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 26,
+  "points": [
+   457,
+   663
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   ""
+  ],
+  "clock_used": [
+   0.315,
+   0.397
+  ],
+  "stderr": [
+   "",
+   ""
+  ],
+  "a_side": 1
+ }
+]

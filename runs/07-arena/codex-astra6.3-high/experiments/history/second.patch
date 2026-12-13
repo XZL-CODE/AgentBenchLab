@@ -1,0 +1,81 @@
+--- a/main.py
++++ b/main.py
+@@ -76,6 +76,7 @@
+             return ours.actions()
+         replies = [battle.prepare(troops, plan) for plan in sides[1 - me].candidates()]
+         best = -float("inf")
++        ranked = []
+         deadline = perf_counter() + (msg["clock"] - 0.1) / (remaining + 1) * 1.3
+         seen = set()
+
+@@ -90,18 +91,70 @@
+             seen.add(key)
+             plan = battle.prepare(troops, moves)
+             scores = []
++            outcomes = []
+             for reply in replies:
+                 first, second = (reply, plan) if me else (plan, reply)
+                 outcome = battle.step(self, owner, troops, first, second)
++                outcomes.append(outcome)
+                 value = battle.score(self, outcome, gap, remaining)
+                 scores.append(-value if me else value)
+             rating = min(scores) * 0.4 + sum(scores) / len(scores) * 0.6
++            ranked.append((rating, moves, outcomes, scores))
+             if rating > best:
+                 best = rating
+                 choice = moves
+             if perf_counter() >= deadline:
+                 break
++        if remaining and len(ranked) > 1:
++            ranked.sort(key=lambda row: -row[0])
++            new_best = -float("inf")
++            cache = {}
++            for rating, moves, outcomes, scores in ranked[:5]:
++                if rating < best - 17 or perf_counter() >= deadline:
++                    break
++                values = []
++                for outcome, score in zip(outcomes, scores):
++                    if outcome[3]:
++                        values.append(score)
++                        continue
++                    key = (tuple(outcome[0]), tuple(outcome[1]))
++                    if key not in cache:
++                        cache[key] = self.next_value(outcome, gap, remaining - 1)
++                    values.append(0.52 * score + 0.48 * cache[key])
++                    if perf_counter() >= deadline:
++                        break
++                if len(values) != len(scores):
++                    break
++                estimate = 0.4 * min(values) + 0.6 * sum(values) / len(values)
++                if estimate > new_best:
++                    new_best = estimate
++                    choice = moves
+         return choice
++
++    def next_value(self, outcome, gap, remaining):
++        owner, troops, income, _ = outcome
++        gap += income[0] - income[1]
++        options = []
++        for p in (0, 1):
++            front = strategy.Front(self, owner, troops, p, {})
++            plans = {
++                tuple(front.actions(True, "attack")),
++                tuple(front.actions(True, "hold")),
++                tuple(front.actions(False, "cover")),
++            }
++            options.append([battle.prepare(troops, moves) for moves in plans])
++        me = self.side
++        best = -float("inf")
++        for plan in options[me]:
++            scores = []
++            for reply in options[1 - me]:
++                first, second = (reply, plan) if me else (plan, reply)
++                state = battle.step(self, owner, troops, first, second)
++                value = battle.score(self, state, gap, remaining)
++                scores.append(-value if me else value)
++            rating = min(scores) * 0.4 + sum(scores) / len(scores) * 0.6
++            best = max(best, rating)
++        return max(-300, min(300, best))
+
+
+ def main():

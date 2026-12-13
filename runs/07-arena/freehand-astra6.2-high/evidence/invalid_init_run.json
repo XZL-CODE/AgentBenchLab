@@ -1,0 +1,2162 @@
+[
+ {
+  "seed": 40,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 15,
+  "points": [
+   42,
+   258
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.014,
+   0.757
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 40,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 15,
+  "points": [
+   258,
+   42
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.802,
+   0.014
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 41,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   60,
+   339
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.011,
+   1.13
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 41,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   355,
+   60
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.175,
+   0.011
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 42,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   304
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.009,
+   1.077
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 42,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   304,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.958,
+   0.009
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 43,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   391
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.011,
+   1.163
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 43,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   401,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.176,
+   0.015
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 44,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   60,
+   446
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.017,
+   1.285
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 44,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   409,
+   57
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.29,
+   0.011
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 45,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   57,
+   460
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.016,
+   1.331
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 45,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   454,
+   57
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.144,
+   0.016
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 46,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 14,
+  "points": [
+   39,
+   236
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.011,
+   0.859
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 46,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 14,
+  "points": [
+   237,
+   39
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.85,
+   0.016
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 47,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   60,
+   355
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.012,
+   1.309
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 47,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   343,
+   60
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.387,
+   0.012
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 48,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 12,
+  "points": [
+   33,
+   120
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.015,
+   0.5
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 48,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 11,
+  "points": [
+   106,
+   30
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.538,
+   0.012
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 49,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   57,
+   529
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.012,
+   1.414
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 49,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   475,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.235,
+   0.014
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 50,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   57,
+   383
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.022,
+   1.301
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 50,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   422,
+   60
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.365,
+   0.012
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 51,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 17,
+  "points": [
+   48,
+   278
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.019,
+   0.865
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 51,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   262,
+   45
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.911,
+   0.021
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 52,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   258
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.008,
+   1.249
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 52,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   255,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.097,
+   0.012
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 53,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 14,
+  "points": [
+   39,
+   240
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.019,
+   0.754
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 53,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 13,
+  "points": [
+   210,
+   36
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.801,
+   0.016
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 54,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   51,
+   281
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.019,
+   0.986
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 54,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   282,
+   51
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.077,
+   0.01
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 55,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 15,
+  "points": [
+   42,
+   257
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.011,
+   0.841
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 55,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   285,
+   45
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.019,
+   0.022
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 56,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   358
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.081,
+   1.303
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 56,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   339,
+   51
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.166,
+   0.024
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 57,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 17,
+  "points": [
+   48,
+   342
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.017,
+   1.334
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 57,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   309,
+   45
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.19,
+   0.014
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 58,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   51,
+   283
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.013,
+   1.141
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 58,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   281,
+   51
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.056,
+   0.025
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 59,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   286
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.042,
+   1.202
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 59,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   302,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.169,
+   0.014
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 60,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 17,
+  "points": [
+   48,
+   313
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.016,
+   1.154
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 60,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   357,
+   51
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.078,
+   0.016
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 61,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   51,
+   345
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.019,
+   1.058
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 61,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   349,
+   51
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.994,
+   0.009
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 62,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 22,
+  "points": [
+   63,
+   361
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.01,
+   1.329
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 62,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   332,
+   60
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.393,
+   0.013
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 63,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   354
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.013,
+   1.157
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 63,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 17,
+  "points": [
+   298,
+   48
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.002,
+   0.019
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 64,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   45,
+   303
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.013,
+   0.803
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 64,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 17,
+  "points": [
+   345,
+   48
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.993,
+   0.015
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 65,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   431
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.015,
+   1.283
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 65,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   415,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.337,
+   0.027
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 66,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 24,
+  "points": [
+   69,
+   568
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.009,
+   1.344
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 66,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 24,
+  "points": [
+   575,
+   69
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.343,
+   0.019
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 67,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   57,
+   385
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.014,
+   1.3
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 67,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   373,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.244,
+   0.013
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 68,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   316
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.022,
+   1.16
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 68,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   350,
+   57
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.309,
+   0.02
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 69,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   57,
+   418
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.016,
+   1.189
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 69,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   409,
+   57
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.132,
+   0.016
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 70,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   381
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.012,
+   1.115
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 70,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   394,
+   57
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.271,
+   0.016
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 71,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   57,
+   309
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.065,
+   1.206
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 71,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   253,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.166,
+   0.026
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 72,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   57,
+   428
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.015,
+   1.58
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 72,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   453,
+   60
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.582,
+   0.039
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 73,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   358
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.074,
+   1.139
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 73,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   358,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.371,
+   0.029
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 74,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 17,
+  "points": [
+   48,
+   269
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.012,
+   1.18
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 74,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   229,
+   45
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.171,
+   0.023
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 75,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 21,
+  "points": [
+   60,
+   408
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.014,
+   1.452
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 75,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 20,
+  "points": [
+   359,
+   57
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.545,
+   0.016
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 76,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   54,
+   343
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.025,
+   1.408
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 76,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 19,
+  "points": [
+   338,
+   54
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.269,
+   0.02
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 77,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 14,
+  "points": [
+   39,
+   213
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.033,
+   0.836
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 77,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 15,
+  "points": [
+   248,
+   42
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.779,
+   0.027
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 78,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   51,
+   352
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.013,
+   1.049
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 78,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 18,
+  "points": [
+   347,
+   51
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   1.021,
+   0.027
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ },
+ {
+  "seed": 79,
+  "winner": 1,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   45,
+   269
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "进程已退出",
+   ""
+  ],
+  "clock_used": [
+   0.022,
+   1.219
+  ],
+  "stderr": [
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n",
+   ""
+  ],
+  "a_side": 0
+ },
+ {
+  "seed": 79,
+  "winner": 0,
+  "reason": "占领对方大本营",
+  "turns": 16,
+  "points": [
+   264,
+   45
+  ],
+  "rejected": [
+   0,
+   0
+  ],
+  "fault": [
+   "",
+   "进程已退出"
+  ],
+  "clock_used": [
+   0.984,
+   0.039
+  ],
+  "stderr": [
+   "",
+   "Traceback (most recent call last):\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 150, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 146, in main\n    elif s['type']=='turn':reply={'orders':bot.move(s)}\n                                           ^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/main.py\", line 136, in move\n    return horizon.search(self,s,seed,min(.10 if s['turn']==0 else .049,s['clock']*.05))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 124, in search\n    if not hasattr(B,'advance'):setup(B);B.prior=neutral\n                                ^^^^^^^^\n  File \"/Users/xzl/GithubProjects/AgentBenchLab/runs/07-arena/freehand-astra6.2-high/experiments/deep/horizon.py\", line 6, in setup\n    B.advance=[[.75**max(0,B.dist[j][B.base[1-p]]-1) for j in range(n)] for p in (0,1)]\n                                                                    ^\nNameError: name 'n' is not defined\n"
+  ],
+  "a_side": 1
+ }
+]

@@ -1,0 +1,1 @@
+20000 states matched, including 6888 base endings; 0 rejected orders

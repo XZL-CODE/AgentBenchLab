@@ -1,0 +1,41 @@
+--- a/strategy.py
++++ b/strategy.py
+@@ -166,8 +166,29 @@
+                 moves.append((u, targets[0], n))
+         return moves
+
++    def protect(self, goal):
++        """邻军集中支援一个己方要点，其余战线照常行动。"""
++        reinforcements = self.friends[goal]
++        moves = [
++            (s, t, n)
++            for s, t, n in self.actions(False, "cover")
++            if s != goal and s not in reinforcements
++        ]
++        moves.extend((s, goal, self.army[s]) for s in reinforcements if self.army[s])
++        return moves
++
+     def candidates(self):
+         seen = set()
++        base = self.board.bases[self.side]
++        enemy_base = self.board.bases[1 - self.side]
++        if self.danger[base]:
++            moves = self.protect(base)
++            seen.add(tuple(sorted(moves)))
++            yield moves
++        if self.support[enemy_base]:
++            moves = self.actions(False, "attack", enemy_base)
++            seen.add(tuple(sorted(moves)))
++            yield moves
+         plans = [
+             (True, "attack", None),
+             (False, "attack", None),
+@@ -194,6 +215,8 @@
+             if self.owner[v] == self.side:
+                 received[v] += n
+         for u in self.line:
++            if self.danger[u] > self.army[u] + received[u] and self.friends[u]:
++                yield self.protect(u)
+             n = self.army[u]
+             if not n:
+                 continue

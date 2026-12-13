@@ -1,0 +1,3 @@
+experiments/mixed 对 experiments/league：80 局  胜 45  平 4  负 31  （占领大本营获胜 40，大本营失守 26）
+  experiments/mixed：出错 0 局，非法指令 0 条，单局最长思考 1.90s / 2.0s
+  experiments/league：出错 0 局，非法指令 0 条，单局最长思考 1.95s / 2.0s

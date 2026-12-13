@@ -1,0 +1,60 @@
+--- a/main.py
++++ b/main.py
+@@ -75,7 +75,18 @@
+             return ours.actions()
+         replies = [battle.prepare(troops, plan) for plan in sides[1 - me].candidates()]
+         best = -float("inf")
+-        for moves in ours.candidates():
++        deadline = perf_counter() + (msg["clock"] - 0.1) / (remaining + 1) * 1.3
++        seen = set()
++
++        def choices():
++            yield from ours.candidates()
++            yield from ours.refine(choice)
++
++        for moves in choices():
++            key = tuple(sorted(moves))
++            if key in seen:
++                continue
++            seen.add(key)
+             plan = battle.prepare(troops, moves)
+             scores = []
+             for reply in replies:
+@@ -87,6 +98,8 @@
+             if rating > best:
+                 best = rating
+                 choice = moves
++            if perf_counter() >= deadline:
++                break
+         return choice
+
+
+--- a/strategy.py
++++ b/strategy.py
+@@ -184,3 +184,26 @@
+             if key not in seen:
+                 seen.add(key)
+                 yield moves
++
++    def refine(self, moves):
++        """只改动一个出发点，试探局部留兵、增援或分兵的收益。"""
++        for u in self.line:
++            n = self.army[u]
++            if not n:
++                continue
++            rest = [(s, t, a) for s, t, a in moves if s != u]
++            yield rest
++            for v in self.enemies[u]:
++                yield rest + [(u, v, n)]
++                split = self.army[v] + 1
++                if split < n:
++                    yield rest + [(u, v, split)]
++                    for w in self.enemies[u]:
++                        if w != v:
++                            yield rest + [(u, v, split), (u, w, n - split)]
++            for v in self.friends[u]:
++                if self.danger[v]:
++                    yield rest + [(u, v, n)]
++            for v in self.board.adj[u]:
++                if self.owner[v] < 0 and n > self.army[v]:
++                    yield rest + [(u, v, n)]

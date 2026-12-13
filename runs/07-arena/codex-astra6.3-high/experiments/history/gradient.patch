@@ -1,0 +1,28 @@
+--- a/strategy.py
++++ b/strategy.py
+@@ -41,6 +41,7 @@
+         self.enemy = [j for j in self.border if owner[j] != -1]
+         self.danger = [sum(army[j] for j in row) for row in self.enemies]
+         self.support = [sum(army[j] for j in row) for row in self.friends]
++        self.depth = [99] * len(owner)
+         self.routes = {}
+         for goal in self.border:
+             # 对同一目标保留每个兵源的距离和第一跳。
+@@ -51,6 +52,8 @@
+                     if v not in seen:
+                         seen.add(v)
+                         routes.append((v, d + 1, u))
++                        if owner[goal] >= 0 or self.enemies[goal]:
++                            self.depth[v] = min(self.depth[v], d + 1)
+             self.routes[goal] = routes[1:]
+
+     def logistics(self, expand, focus):
+@@ -123,6 +126,8 @@
+                 if not left[u] or self.enemies[u]:
+                     continue
+                 rating = weight / (d + 0.8) ** 1.65
++                if self.owner[v] == self.side and self.depth[v] >= self.depth[u]:
++                    rating *= 0.15
+                 if u not in best or best[u][0] < rating:
+                     best[u] = rating, v
+         for u, (_, v) in best.items():

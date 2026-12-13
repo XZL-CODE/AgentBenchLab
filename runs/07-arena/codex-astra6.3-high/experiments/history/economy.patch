@@ -1,0 +1,13 @@
+--- a/opening.py
++++ b/opening.py
+@@ -51,8 +51,8 @@
+         new_taken[target] = finish
+         new_border = (border | board.neighbors[target]) - new_taken.keys()
+         new_border &= board.zone
+-        gain = (horizon + 3 - finish) * board.value[target] - 0.7 * guard
+-        gain += board.bonus[target] * (horizon - finish) * 0.30
++        gain = (horizon + 3 - finish) * board.value[target] - 1.0 * guard
++        gain -= board.bonus[target] * (horizon - finish) * 0.08
+         yield (
+             score + gain,
+             finish,

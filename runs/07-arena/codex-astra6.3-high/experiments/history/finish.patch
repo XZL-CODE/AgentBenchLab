@@ -1,0 +1,11 @@
+--- a/battle.py
++++ b/battle.py
+@@ -111,7 +111,7 @@
+         pressure -= sign * risk * (board.value[u] + 0.7) * 3.0
+         if attack > defense:
+             pressure -= sign * (board.value[u] + 0.7) * 2.5
+-    if remaining < 8:
++    if remaining < 3:
+         forecast = gap + advantage * remaining
+         return forecast * 4 + pressure * 0.35 + 0.1 * material
+     return 5.5 * advantage + material + pressure

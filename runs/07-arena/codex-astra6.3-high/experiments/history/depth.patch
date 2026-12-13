@@ -1,0 +1,112 @@
+--- a/battle.py
++++ b/battle.py
+@@ -108,4 +108,82 @@
+     if remaining < 8:
+         forecast = gap + advantage * remaining
+         return forecast * 4 + pressure * 0.35 + 0.1 * material
+     return 5.5 * advantage + material + pressure
++
++
++def follow(board, owner, army):
++    """推演后续回合时，双方都向近处战线集结，能夺取的据点优先。"""
++    adj = board.adj
++    flow = [{}, {}]
++    delta = [[0] * len(owner) for _ in range(2)]
++    dest = [-1] * len(owner)
++    queue = []
++    waiting = []
++    # 多源广度优先搜索，让增援沿全己方路径前进。
++    for u, p in enumerate(owner):
++        if p < 0:
++            continue
++        best = -100
++        for v in adj[u]:
++            q = owner[v]
++            if p == q:
++                continue
++            if q == -1:
++                weight = 0.25 * board.value[v] - 0.12 * army[v]
++                if army[u] > army[v]:
++                    weight += 1
++            elif v == board.bases[q]:
++                weight = 100
++            else:
++                weight = 2 + board.value[v] + 2 * (army[u] > army[v])
++            if weight > best:
++                best = weight
++                dest[u] = v
++        if dest[u] >= 0:
++            if owner[dest[u]] == -1:
++                waiting.append(u)
++            else:
++                queue.append(u)
++    queue.extend(waiting)
++    for u in queue:
++        p = owner[u]
++        v = dest[u]
++        if army[u]:
++            flow[p][u, v] = army[u]
++            delta[p][u] -= army[u]
++            delta[p][v] += army[u]
++        for s in adj[u]:
++            if owner[s] == p and dest[s] < 0:
++                dest[s] = u
++                queue.append(s)
++
++    for u in waiting:
++        v = dest[u]
++        p = owner[u]
++        if army[u] and delta[p][v] <= max(army[v], delta[1 - p][v]):
++            del flow[p][u, v]
++            delta[p][u] += army[u]
++            delta[p][v] -= army[u]
++    return step(board, owner, army, (flow[0], delta[0]), (flow[1], delta[1]))
++
++
++def forecast(board, outcome, gap, remaining):
++    initial = score(board, outcome, gap, remaining)
++    if outcome[3] or not remaining:
++        return initial
++    weight = 0.45
++    total = weight * initial
++    for i in range(1, min(3, remaining) + 1):
++        owner, army, income, _ = outcome
++        gap += income[0] - income[1]
++        outcome = follow(board, owner, army)
++        value = score(board, outcome, gap, remaining - i)
++        if outcome[3] or i == remaining:
++            if abs(value) > 500:
++                value *= 0.02
++            total += value * (1 - weight)
++            break
++        factor = (0.25, 0.15, 0.15)[i - 1]
++        weight += factor
++        total += factor * value
++    return total
+--- a/main.py
++++ b/main.py
+@@ -74,20 +74,23 @@
+         if msg["clock"] < 0.12:
+             return ours.actions()
+         replies = [battle.prepare(troops, plan) for plan in sides[1 - me].candidates()]
+         best = -float("inf")
++        deadline = perf_counter() + (msg["clock"] - 0.1) / (remaining + 1) * 1.3
+         for moves in ours.candidates():
+             plan = battle.prepare(troops, moves)
+             scores = []
+             for reply in replies:
+                 first, second = (reply, plan) if me else (plan, reply)
+                 outcome = battle.step(self, owner, troops, first, second)
+-                value = battle.score(self, outcome, gap, remaining)
++                value = battle.forecast(self, outcome, gap, remaining)
+                 scores.append(-value if me else value)
+             rating = min(scores) * 0.4 + sum(scores) / len(scores) * 0.6
+             if rating > best:
+                 best = rating
+                 choice = moves
++            if perf_counter() >= deadline:
++                break
+         return choice
+
+
+ def main():

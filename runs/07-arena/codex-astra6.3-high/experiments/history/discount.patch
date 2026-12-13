@@ -1,0 +1,31 @@
+--- a/opening.py
++++ b/opening.py
+@@ -52,7 +52,9 @@
+         new_border = (border | board.neighbors[target]) - new_taken.keys()
+         new_border &= board.zone
+         gain = (horizon + 3 - finish) * board.value[target] - 0.48 * guard
+-        gain += board.bonus[target]
++        gain += (
++            board.bonus[target] + 0.14 * max(0, 8 - finish) ** 2 * board.value[target]
++        )
+         yield (
+             score + gain,
+             finish,
+@@ -64,7 +66,7 @@
+         return
+
+
+-def plan(board, troops, deadline, width=100):
++def plan(board, troops, deadline, width=200):
+     home = board.home
+     horizon = min(16, 7 + board.dist[home][board.away])
+     # 普通据点在占领当日有一名余兵和首批产出。大本营用负消耗抵消差额。
+@@ -95,7 +97,7 @@
+                     )
+                     if key not in candidates or candidates[key][0] < score:
+                         candidates[key] = child
+-        beam = nlargest(width, candidates.values(), key=lambda s: s[0] - 4 * s[1])
++        beam = nlargest(width, candidates.values(), key=lambda s: s[0] - 8 * s[1])
+
+     schedule = [{} for _ in range(best[1])]
+     for _, _, allocations in best[5]:

@@ -1,0 +1,81 @@
+--- a/main.py
++++ b/main.py
+@@ -75,33 +75,56 @@
+         if msg["clock"] < 0.12:
+             return ours.actions()
+         replies = [battle.prepare(troops, plan) for plan in sides[1 - me].candidates()]
+-        best = -float("inf")
+         deadline = perf_counter() + (msg["clock"] - 0.1) / (remaining + 1) * 1.3
+         seen = set()
+-
+-        def choices():
+-            yield from ours.candidates()
+-            yield from ours.refine(choice)
+-
+-        for moves in choices():
+-            key = tuple(sorted(moves))
+-            if key in seen:
+-                continue
+-            seen.add(key)
+-            plan = battle.prepare(troops, moves)
+-            scores = []
+-            for reply in replies:
+-                first, second = (reply, plan) if me else (plan, reply)
+-                outcome = battle.step(self, owner, troops, first, second)
+-                value = battle.score(self, outcome, gap, remaining)
+-                scores.append(-value if me else value)
+-            rating = min(scores) * 0.4 + sum(scores) / len(scores) * 0.6
+-            if rating > best:
+-                best = rating
+-                choice = moves
++        rows = []
++        choice = None
++        for phase in range(2):
++            plans = ours.candidates() if phase == 0 else ours.refine(choice)
++            for moves in plans:
++                key = tuple(sorted(moves))
++                if key in seen:
++                    continue
++                seen.add(key)
++                plan = battle.prepare(troops, moves)
++                scores = []
++                for reply in replies:
++                    first, second = (reply, plan) if me else (plan, reply)
++                    outcome = battle.step(self, owner, troops, first, second)
++                    value = battle.score(self, outcome, gap, remaining)
++                    scores.append(-value if me else value)
++                rows.append((moves, scores))
++                if perf_counter() >= deadline:
++                    break
++            choice = choose(rows)
+             if perf_counter() >= deadline:
+                 break
+         return choice
++
++
++def choose(rows):
++    """用双方交替选择最佳应对的频率，估计有威胁的对手指令。"""
++    size = len(rows[0][1])
++    if len(rows) == 1:
++        return rows[0][0]
++    if size == 1:
++        return max(rows, key=lambda row: row[1][0])[0]
++    worst = [min(scores) for _, scores in rows]
++    average = [sum(scores) / size for _, scores in rows]
++    values = [lo + avg for lo, avg in zip(worst, average)]
++    losses = [0.0] * size
++    for _ in range(16):
++        k = max(range(len(rows)), key=values.__getitem__)
++        for j, score in enumerate(rows[k][1]):
++            losses[j] += score
++        reply = min(range(size), key=losses.__getitem__)
++        for i, (_, scores) in enumerate(rows):
++            values[i] += scores[reply]
++    rank = [
++        0.35 * lo + 0.25 * avg + 0.4 * v / 18
++        for lo, avg, v in zip(worst, average, values)
++    ]
++    return rows[max(range(len(rows)), key=rank.__getitem__)][0]
+
+
+ def main():

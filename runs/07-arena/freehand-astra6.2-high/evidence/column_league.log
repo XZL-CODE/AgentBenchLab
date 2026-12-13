@@ -1,0 +1,3 @@
+experiments/column 对 experiments/league：80 局  胜 32  平 3  负 45  （占领大本营获胜 27，大本营失守 39）
+  experiments/column：出错 0 局，非法指令 0 条，单局最长思考 1.84s / 2.0s
+  experiments/league：出错 0 局，非法指令 0 条，单局最长思考 1.83s / 2.0s

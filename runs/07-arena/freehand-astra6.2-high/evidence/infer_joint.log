@@ -1,0 +1,3 @@
+experiments/infer 对 experiments/joint：80 局  胜 30  平 9  负 41  （占领大本营获胜 23，大本营失守 36）
+  experiments/infer：出错 0 局，非法指令 0 条，单局最长思考 1.84s / 2.0s
+  experiments/joint：出错 0 局，非法指令 0 条，单局最长思考 1.89s / 2.0s

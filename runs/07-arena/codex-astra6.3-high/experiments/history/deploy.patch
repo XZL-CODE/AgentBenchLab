@@ -1,0 +1,17 @@
+--- a/opening.py
++++ b/opening.py
+@@ -115,12 +115,11 @@
+         reserves.append(minimum.copy())
+         for i in taken:
+             minimum[i] -= board.value[i]
+-        for (_, v), count in moves.items():
++        for (u, v), count in moves.items():
++            minimum[u] += count
+             minimum[v] -= count
+         for i in taken:
+             minimum[i] = max(0, minimum[i])
+-        for (u, _), count in moves.items():
+-            minimum[u] += count
+     distance = board.dist[board.away]
+     army = troops.copy()
+     for day, moves in enumerate(schedule):

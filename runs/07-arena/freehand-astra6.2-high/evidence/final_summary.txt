@@ -1,0 +1,7 @@
+tanchi     60/ 0/ 0   1.000s
+sanbing    60/ 0/ 0   1.239s
+wave       60/ 0/ 0   0.978s
+tactical   33/ 0/27   1.888s
+oracle     33/ 0/27   1.826s
+league     23/ 2/35   1.824s
+360 games; both seats checked; no faults or rejected orders for either player.

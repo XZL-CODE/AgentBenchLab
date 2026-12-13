@@ -1,0 +1,3 @@
+experiments/deep 对 experiments/joint：80 局  胜 29  平 3  负 48  （占领大本营获胜 25，大本营失守 42）
+  experiments/deep：出错 0 局，非法指令 0 条，单局最长思考 1.85s / 2.0s
+  experiments/joint：出错 0 局，非法指令 0 条，单局最长思考 1.89s / 2.0s

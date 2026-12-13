@@ -1,0 +1,66 @@
+--- a/main.py
++++ b/main.py
+@@ -73,12 +73,15 @@
+         me = self.side
+         ours = sides[me]
+         if msg["clock"] < 0.12:
+             return ours.actions()
+-        replies = [battle.prepare(troops, plan) for plan in sides[1 - me].candidates()]
++        enemy = sides[1 - me]
++        candidates = list(enemy.candidates())
++        replies = [battle.prepare(troops, plan) for plan in candidates]
+         best = -float("inf")
+         deadline = perf_counter() + (msg["clock"] - 0.1) / (remaining + 1) * 1.3
+         seen = set()
++        rows = []
+
+         def choices():
+             yield from ours.candidates()
+             yield from ours.refine(choice)
+@@ -95,13 +98,46 @@
+                 outcome = battle.step(self, owner, troops, first, second)
+                 value = battle.score(self, outcome, gap, remaining)
+                 scores.append(-value if me else value)
+             rating = min(scores) * 0.4 + sum(scores) / len(scores) * 0.6
++            rows.append((moves, scores))
+             if rating > best:
++                bound = min(scores)
++                worst_index = scores.index(bound)
+                 best = rating
+                 choice = moves
+             if perf_counter() >= deadline:
+                 break
++        if best >= 9999 or perf_counter() >= deadline:
++            return choice
++        prepared = battle.prepare(troops, choice)
++        more = []
++        for moves in enemy.refine(candidates[worst_index]):
++            if moves in candidates:
++                continue
++            reply = battle.prepare(troops, moves)
++            first, second = (reply, prepared) if me else (prepared, reply)
++            outcome = battle.step(self, owner, troops, first, second)
++            value = battle.score(self, outcome, gap, remaining)
++            more.append((-value if me else value, reply))
++        if not more:
++            return choice
++        more.sort(key=lambda row: row[0])
++        if more[0][0] >= bound - 0.05:
++            return choice
++        worst_replies = [move for value, move in more[:3] if value < bound]
++        best = -float("inf")
++        for moves, scores in rows:
++            plan = battle.prepare(troops, moves)
++            for reply in worst_replies:
++                first, second = (reply, plan) if me else (plan, reply)
++                outcome = battle.step(self, owner, troops, first, second)
++                value = battle.score(self, outcome, gap, remaining)
++                scores.append(-value if me else value)
++            rating = min(scores) * 0.4 + sum(scores) / len(scores) * 0.6
++            if rating > best:
++                choice = moves
++                best = rating
+         return choice
+
+
+ def main():

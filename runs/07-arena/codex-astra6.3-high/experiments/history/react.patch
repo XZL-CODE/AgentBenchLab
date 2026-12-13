@@ -1,0 +1,11 @@
+--- a/main.py
++++ b/main.py
+@@ -50,7 +50,7 @@
+         troops = msg["troops"]
+         me = self.side
+         if turn == 0:
+-            self.schedule = opening.plan(self, troops, perf_counter() + 0.25)
++            self.schedule = []
+         enemy_dist = distances(self.adj, [i for i in self.nodes if owner[i] == 1 - me])
+         if turn < len(self.schedule):
+             orders = self.schedule[turn]
