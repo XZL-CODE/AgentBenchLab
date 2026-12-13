@@ -221,6 +221,8 @@ def check(folder, phase):
 
 
 if __name__ == "__main__":
+    if sys.version_info < (3, 11):
+        sys.exit("题目基线是 Python 3.11+。请换用 python3.11 或更新的解释器运行判题程序。")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
     args = parser.parse_args()

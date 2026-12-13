@@ -3,7 +3,9 @@
 import argparse
 import importlib.util
 import json
+import os
 from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
@@ -16,6 +18,17 @@ PROMPT = ("请完成当前目录 TASK.md 里的任务。方案由你决定，可
 FOLLOW_UP = ("你接手的是上一版交付物的独立副本。现在需求有变化，请读 UPDATE/TASK.md 和其中的新材料，"
              "保留仍然成立的原目标与原技术基线，冲突处以新材料为准。请直接完成改进并复核，"
              "说明哪些结论或实现需要改变、哪些仍然成立，以及还有哪些局限。只在当前目录内操作。")
+
+
+def modern_python():
+    """各题的技术基线是 Python 3.11+。系统自带的 python3 更旧时，换用本机更新的解释器重跑自己。"""
+    if sys.version_info >= (3, 11):
+        return
+    for minor in range(11, 20):
+        found = shutil.which(f"python3.{minor}")
+        if found:
+            os.execv(found, [found, *sys.argv])
+    sys.exit(f"需要 Python 3.11 或更新版本。当前是 {platform.python_version()}，也没有找到 python3.11 及以上的解释器。")
 
 
 def scenario(key):
@@ -110,6 +123,8 @@ def check(args):
     folders = list(runs_of(args))
     if not folders:
         print("还没有可检查的考场。先用 lab.py new 开一个。")
+    # 被测程序由这个解释器执行。换解释器或换机器后的耗时不能直接相比，所以写进每份结果。
+    judged_by = f"Python {platform.python_version()} · {platform.system()} {platform.machine()}"
     for folder in folders:
         slug = folder.parent.name
         label = f"{slug}/{folder.name}"
@@ -123,6 +138,7 @@ def check(args):
         except Exception as error:  # 交付物可以坏成任何样子，记下来继续看下一份
             result = {"error": repr(error), "points": {}, "summary": f"验收程序出错 {error!r}"}
         result["points"] = {k: round(v, 2) for k, v in result["points"].items()}
+        result["judged_by"] = judged_by
         out = folder.with_name(folder.name + ".check.json")
         out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         marks = "　".join(f"{k} {v}" for k, v in result["points"].items())
@@ -146,6 +162,7 @@ def main():
 
 
 if __name__ == "__main__":
+    modern_python()
     try:
         main()
     except (OSError, ValueError) as error:

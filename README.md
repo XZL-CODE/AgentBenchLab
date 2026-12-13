@@ -40,6 +40,8 @@ python3 lab.py new 03 05 --as codex-astra6.3 claude-fable5.2
 python3 lab.py check
 ```
 
+各题的基线是 Python 3.11+。系统自带的 `python3` 更旧时，`lab.py` 会自己换用本机的 python3.11 或更新版本。实际用了哪个解释器，记在每份 `.check.json` 的 `judged_by` 里。
+
 ## 六道题
 
 | 题号 | 交给 Agent 的问题 | 技术基线 | 建议时长 | 怎么验收 |

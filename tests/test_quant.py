@@ -132,6 +132,8 @@ class FleetTests(unittest.TestCase):
             graded = runner.check(Path(tmp), "base")
             self.assertEqual(graded["points"], {"收益": 0, "泛化": 0, "压力适应": 0})
             self.assertIn("无效 0/12", graded["summary"])
+            path.write_text('raise RuntimeError("boom")')
+            self.assertIn("RuntimeError: boom", runner.grade(tmp, [11])["cases"][0]["error"])
             path.write_text('print("{\\"profit\\":999999}")')
             self.assertFalse(runner.grade(tmp, [11])["valid"])
             path.write_text('import time\ntime.sleep(2)')

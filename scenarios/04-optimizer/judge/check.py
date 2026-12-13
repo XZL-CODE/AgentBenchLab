@@ -24,17 +24,21 @@ def run_case(code, seed, seconds, reduced):
     data = json.dumps(case).encode()
     record = dict(seed=seed, valid=False, baseline=fleet.evaluate(case, fleet.baseline(case))["profit"],
                   upper_bound=fleet.ceiling(case), input_sha256=hashlib.sha256(data).hexdigest())
-    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryFile() as output:
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryFile() as output, \
+            tempfile.TemporaryFile() as errors:
         script = Path(tmp) / "solve.py"
         script.write_bytes(code)
         env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT") if k in os.environ}
         start = time.monotonic()
         try:
             proc = subprocess.run([sys.executable, "-I", "-B", str(script)], cwd=tmp,
-                                  input=data, stdout=output, stderr=subprocess.DEVNULL,
+                                  input=data, stdout=output, stderr=errors,
                                   env=env, timeout=seconds, check=False)
             if proc.returncode:
-                record.update(error=f"进程退出码 {proc.returncode}")
+                # 留下报错的最后一行，裁判才分得清是解法出错还是环境不符。
+                errors.seek(max(0, errors.seek(0, os.SEEK_END) - 2000))
+                last = errors.read().decode("utf-8", "replace").strip().splitlines()[-1:]
+                record.update(error=f"进程退出码 {proc.returncode}" + (f"：{last[0][:200]}" if last else ""))
                 return record
             output.seek(0)
             raw = output.read(65537)
@@ -88,6 +92,8 @@ def check(folder, phase):
 
 
 if __name__ == "__main__":
+    if sys.version_info < (3, 11):
+        sys.exit("题目基线是 Python 3.11+。请换用 python3.11 或更新的解释器运行判题程序。")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("command", choices=["grade"])
     cli.add_argument("--submission", required=True, type=Path)
