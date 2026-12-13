@@ -33,14 +33,14 @@
 想自己动手也可以。这两条命令就是裁判在第 1 步和第 3 步开头替你运行的东西：前一条复制题目，后一条用判题程序算出有标准答案的那部分分数。
 
 ```bash
-python3 lab.py new 03 05 --as codex-astra6.3 claude-fable5.2
+python lab.py new 03 05 --as codex-astra6.3 claude-fable5.2
 ```
 
 ```bash
-python3 lab.py check
+python lab.py check
 ```
 
-各题的基线是 Python 3.11+。系统自带的 `python3` 更旧时，`lab.py` 会自己换用本机的 python3.11 或更新版本。实际用了哪个解释器，记在每份 `.check.json` 的 `judged_by` 里。
+命令里的 `python` 就是你当前环境的解释器，例如激活后的 conda 环境。各题的基线是 Python 3.11+，版本不够时 `lab.py` 会直接提示。被测程序也由这个解释器执行，版本记在每份 `.check.json` 的 `judged_by` 里。
 
 ## 六道题
 
@@ -60,7 +60,7 @@ python3 lab.py check
 **追加挑战。** 首轮评完后，给作品加一个新需求，看原来的设计扛不扛得住。对仓库根目录的 Agent 说「请按 README 给 runs/03-legacy/codex-astra6.3 发追加挑战」，或者自己运行这条命令。
 
 ```bash
-python3 lab.py challenge runs/03-legacy/codex-astra6.3
+python lab.py challenge runs/03-legacy/codex-astra6.3
 ```
 
 首轮作品原样保留，新目录是 `runs/03-legacy/codex-astra6.3.challenge/`。在新目录里用原来的组合开新会话，发这段话。裁判会把两轮放在一起评。
@@ -98,5 +98,5 @@ tests/                    题目和判题程序的自检
 自检：
 
 ```bash
-python3 -m unittest discover -s tests
+python -m unittest discover -s tests
 ```

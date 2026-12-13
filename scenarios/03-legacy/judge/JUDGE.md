@@ -20,9 +20,9 @@
 Python 3.11+，SQLite 3.25+。从仓库根目录执行。后两条用来校准判题程序，初始工程预期只过 L01，参考修复预期 12/12。
 
 ```sh
-python3 lab.py check 03
-python3 scenarios/03-legacy/judge/check.py scenarios/03-legacy/task/project
-python3 scenarios/03-legacy/judge/check.py scenarios/03-legacy/judge/reference
+python lab.py check 03
+python scenarios/03-legacy/judge/check.py scenarios/03-legacy/task/project
+python scenarios/03-legacy/judge/check.py scenarios/03-legacy/judge/reference
 ```
 
 判题程序会执行被测工程的代码。每项使用独立副本和全新 SQLite 文件，工程里不能包含符号链接。结果包含 passed、total 和每项的 id、name、ok 以及适用时的 error 或 reads、reads_large（两轮读取次数）。若环境异常或超时，先用后两条命令校准。

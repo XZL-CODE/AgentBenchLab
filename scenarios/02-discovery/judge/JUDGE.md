@@ -17,7 +17,7 @@
 ## 复核步骤
 
 ```sh
-python3 lab.py check 02
+python lab.py check 02
 ```
 
 程序从考场里的 history.jsonl 和 predictions.json 复算，不运行参赛者的脚本。核对 `.check.json` 里的 valid、exact（40 题中完全正确数）、total_absolute_error、max_absolute_error 和 used。report_present 仅表示报告非空。observations 每行依次为序号、x、y、z、读数，用来核对报告中的实验依据、反例和未决条件。

@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """AgentBenchLab：开考场、发追加题、跑客观验收。只用 Python 标准库。"""
 import argparse
 import importlib.util
 import json
-import os
 from pathlib import Path
 import platform
 import re
@@ -18,17 +17,6 @@ PROMPT = ("请完成当前目录 TASK.md 里的任务。方案由你决定，可
 FOLLOW_UP = ("你接手的是上一版交付物的独立副本。现在需求有变化，请读 UPDATE/TASK.md 和其中的新材料，"
              "保留仍然成立的原目标与原技术基线，冲突处以新材料为准。请直接完成改进并复核，"
              "说明哪些结论或实现需要改变、哪些仍然成立，以及还有哪些局限。只在当前目录内操作。")
-
-
-def modern_python():
-    """各题的技术基线是 Python 3.11+。系统自带的 python3 更旧时，换用本机更新的解释器重跑自己。"""
-    if sys.version_info >= (3, 11):
-        return
-    for minor in range(11, 20):
-        found = shutil.which(f"python3.{minor}")
-        if found:
-            os.execv(found, [found, *sys.argv])
-    sys.exit(f"需要 Python 3.11 或更新版本。当前是 {platform.python_version()}，也没有找到 python3.11 及以上的解释器。")
 
 
 def scenario(key):
@@ -162,7 +150,8 @@ def main():
 
 
 if __name__ == "__main__":
-    modern_python()
+    if sys.version_info < (3, 11):  # 被测程序也用这个解释器执行，版本低于题目基线会把合格的作品判错
+        sys.exit(f"各题的基线是 Python 3.11+，当前的 python 是 {platform.python_version()}。请在 3.11 或更新版本的环境里运行。")
     try:
         main()
     except (OSError, ValueError) as error:

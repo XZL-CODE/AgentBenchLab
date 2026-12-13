@@ -26,7 +26,7 @@
 - **原因。** 那台机器的 `python3` 是系统自带的 3.9.6（四份会话记录开头都查到了这个版本）。判题程序用启动它的解释器执行 solve.py。codex-astra6.3 的 solve.py 第 408 行用了 `int.bit_count()`，这是 3.10 才有的方法。题目基线写的是 Python 3.11+，所以作品没有违规，是判题用了低于基线的解释器。
 - **证据。** 在 3.9.25 下执行这份 solve.py，约 1.7 秒后以 `AttributeError: 'int' object has no attribute 'bit_count'` 退出，退出码 1，与 Mac 上的现象一致。换成 3.11.18 后 12 例全部合法。
 - **处理。** 计分改用 Python 3.11.18 重判，与两个 6.2 会话使用的 Homebrew 3.11.18 同版本。重判机器是 Linux x86_64 容器，不是参赛者的 M1 Pro。另外三份的逐例收益在 Mac / 3.9.6 和 Linux / 3.11.18 上完全相同，说明收益不随机器和解释器变化，只有耗时不能跨机器比较。
-- **工具已修。** `lab.py` 现在遇到低于 3.11 的解释器会自动换用本机的 python3.11 或更新版本，并把实际使用的解释器写进 `.check.json` 的 `judged_by`。判题程序在进程异常退出时会保留报错的最后一行。
+- **工具已修。** `lab.py` 现在遇到低于 3.11 的解释器会直接提示并退出，并把实际使用的解释器写进 `.check.json` 的 `judged_by`。文档里的命令统一写 `python`，在激活的 conda 环境里运行。判题程序在进程异常退出时会保留报错的最后一行。
 - **未验证。** 没有在用户的 M1 Pro 上用 3.11 重跑。预期收益相同，耗时更短。
 
 ## 分项得分
@@ -174,13 +174,13 @@ Token 含缓存读取，和费用不成正比：6.2 上 Codex 的 token 是 Free
 
 1. **最不稳的结论是 harness 的差别。** 0.15% 到 0.5% 的差距来自每格一次运行，Agent 自己重跑一次的波动可能就有这么大。最小复测：四个组合各再跑一遍同一题，看同组合两次之间差多少。如果同组合的差别也到 0.5%，就不能说 Freehand 更好，只能说它更省。
 2. **这道题对这一档模型已经接近饱和。** 上界之下只剩 1.4% 到 2.3%，再测也只能在这个范围里比。想看能力差别，下一步换 03 或 05 这类有对错的题，或者 01、06 这类开放题。想继续用 04，就发追加挑战，看原设计在需求变化后扛不扛得住。
-3. **在用户的 Mac 上确认一次。** 拉取本次修改后直接运行 `python3 lab.py check 04`，它会自动换到 3.11。预期四份的公式分与本报告相同，`judged_by` 显示 3.11.18 和 Darwin arm64。
+3. **在用户的 Mac 上确认一次。** 拉取本次修改后，在 conda 环境里运行 `python lab.py check 04`。预期四份的公式分与本报告相同，`judged_by` 显示该环境的 Python 版本和 Darwin arm64。
 
 ## 复现本报告
 
 ```sh
-python3 lab.py check 04
-python3.11 scenarios/04-optimizer/judge/check.py grade --submission runs/04-optimizer/组合名 --seeds 5360,5182,5323,5669,5799,5071,5806,5925
+python lab.py check 04
+python scenarios/04-optimizer/judge/check.py grade --submission runs/04-optimizer/组合名 --seeds 5360,5182,5323,5669,5799,5071,5806,5925
 ```
 
 - `*.check.json` 是修复工具后在 Linux / 3.11.18 上的正式结果。

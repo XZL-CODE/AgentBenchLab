@@ -93,7 +93,7 @@ def check(folder, phase):
 
 if __name__ == "__main__":
     if sys.version_info < (3, 11):
-        sys.exit("题目基线是 Python 3.11+。请换用 python3.11 或更新的解释器运行判题程序。")
+        sys.exit("题目基线是 Python 3.11+。请在 3.11 或更新版本的环境里运行判题程序。")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("command", choices=["grade"])
     cli.add_argument("--submission", required=True, type=Path)

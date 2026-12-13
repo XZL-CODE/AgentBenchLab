@@ -18,7 +18,7 @@
 ## 复核步骤
 
 ```sh
-python3 lab.py check 05
+python lab.py check 05
 ```
 
 程序只读两份交付和题目档案，不运行参赛者的脚本。`.check.json` 里 ok 为 true 表示四行计数完全正确、报告中存在可识别的引用且未识别出无效资料编号或单号，否则按 errors 核查。matching_groups 为正确分组数。derived 来自程序复算，请逐项对照报告中的百分比和决策。core_sources_to_review 是应人工复查的来源缺口。追加轮另列新增准时单和报告提到的补件单号。

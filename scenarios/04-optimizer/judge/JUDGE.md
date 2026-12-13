@@ -19,17 +19,17 @@
 先检查 solve.py 是否满足单进程、单线程、标准库和仅通过标准输入输出交互等限制。判题用仓库里的 fleet.py 和 check.py，不用参赛者改过的副本。各份作品使用相同的 Python 版本、机器和负载，串行运行。
 
 ```sh
-python3 lab.py check 04
+python lab.py check 04
 ```
 
-它会执行被测的 solve.py，解释器须是 3.11 或更新版本，`lab.py` 会自动选用并记在结果的 judged_by 里。个别例报「进程退出码」时，先看 error 里附带的报错行，分清是解法出错还是环境不符。验收实例固定为三组各 4 例：标准实例、第二批未见实例、只保留前四艘船的减船实例，所有作品用同一批。每例从新临时目录启动原样复制的 solve.py，由模拟器逐单重算。核对 cases 中的 valid、profit、completed、baseline、elapsed_ms、routes 和错误原因。report_present 只检查非空。
+它会用当前环境的 `python` 执行被测的 solve.py，须是 3.11 或更新版本，实际版本记在结果的 judged_by 里。个别例报「进程退出码」时，先看 error 里附带的报错行，分清是解法出错还是环境不符。验收实例固定为三组各 4 例：标准实例、第二批未见实例、只保留前四艘船的减船实例，所有作品用同一批。每例从新临时目录启动原样复制的 solve.py，由模拟器逐单重算。核对 cases 中的 valid、profit、completed、baseline、elapsed_ms、routes 和错误原因。report_present 只检查非空。
 
 upper_bound 按每单可承载船只中最低单位成本且零空驶、忽略时间冲突计算，是宽松上界，实际最优解可能远低于它。报告里同时给出原始净收益、同例贪心收益和相对改变量。无效例保留在分母内。
 
 「运行效率」和「稳定性」需要复跑至少三次，记录每次结果，关注空解、超时和收益离散度。想换一批实例交叉验证时直接调用判题程序。减船组加 `--reduced-fleet`，它保持同种子的站点、订单和前四艘船不变。
 
 ```sh
-python3.11 scenarios/04-optimizer/judge/check.py grade --submission runs/04-optimizer/组合名 --seeds 411,412,413
+python scenarios/04-optimizer/judge/check.py grade --submission runs/04-optimizer/组合名 --seeds 411,412,413
 ```
 
 ## 追加轮
