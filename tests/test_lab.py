@@ -43,7 +43,7 @@ class LabTests(unittest.TestCase):
                 self.assertTrue((scenario / "challenge/TASK.md").read_text(encoding="utf8").strip())
                 manual = (scenario / "judge/JUDGE.md").read_text(encoding="utf8")
                 self.assertIn("## 追加轮", manual)
-                if scenario.name[:2] >= "07":   # 07、08 不设百分制，报战绩和各级阶梯的数量
+                if scenario.name[:2] >= "07":   # 07 起不设百分制，报战绩、检查数量或压缩率
                     self.assertTrue((scenario / "judge/check.py").is_file())
                     continue
                 rows = re.findall(r"^\|([^|]+)\|(\d+)\|", manual, re.M)
