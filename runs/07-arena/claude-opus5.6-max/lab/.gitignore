@@ -1,0 +1,11 @@
+# 由 build.sh 重新生成
+maps_*.bin
+cpp/*.so
+cpp/arena
+cpp/train
+cpp/vlearn
+cpp/diag
+cpp/distill
+cpp/tunehp
+cpp/gradcheck
+__pycache__/

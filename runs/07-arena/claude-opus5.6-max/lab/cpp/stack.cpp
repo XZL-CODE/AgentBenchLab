@@ -1,0 +1,7 @@
+// 统计对局中单个据点的最大兵力分布，评估定点推理的溢出风险
+#include "nets2.h"
+#include "heur.h"
+#include "hybrid.h"
+int main(int argc, char** argv) { auto maps = load_maps(argv[1]); int lo = atoi(argv[2]), cnt = atoi(argv[3]); static Params<float> P; FILE* f = fopen(argv[4], "rb"); int hd[4]; if (!f || fread(hd, 4, 4, f) != 4 || fread(&P, sizeof P, 1, f) != 1) return 1; fclose(f); int mode = atoi(argv[6]); SeqCfg sc; sc.B = 15; sc.nsp = .5; sc.nst = 1; sc.sv = load_small(argv[5]);
+  long tot = 0, over[5] = {}; int lim[5] = {100, 200, 300, 600, 1000}, mx = 0, adjm = 0, gm = 0; for (int g = 0; g < cnt; g++) { State s; s.reset(&maps[(lo + g) % maps.size()]); SeqMem a, b; RaiderMem rm; Rng r(g + 5); int gx = 0; while (s.winner == -2) { Orders o[2]; if (mode == 2) { raider_policy(s, 0, R_PARS[0], nullptr, o[0]); raider_policy(s, 1, R_PARS[6], nullptr, o[1]); } else { seq_act(P, s, 0, sc, r, o[0], a); if (mode) raider_choose(s, 1, rm, 10, r, o[1]); else seq_act(P, s, 1, sc, r, o[1], b); } step(s, o[0], o[1]); int m = 0; for (int i = 0; i < s.mp->n; i++) { m = std::max(m, s.troops[i]); int e = 0; for (int k = 0; k < s.mp->deg[i]; k++) e += s.troops[s.mp->adj[i][k]]; adjm = std::max(adjm, e); } gx = std::max(gx, m); tot++; for (int q = 0; q < 5; q++) over[q] += m >= lim[q]; } mx = std::max(mx, gx); gm += gx >= 300; }
+  printf("模式%d：%d局，单点最大%d，邻接和最大%d，出现>=300的局%d；回合占比", mode, cnt, mx, adjm, gm); for (int q = 0; q < 5; q++) printf(" >=%d:%.2f%%", lim[q], 100.0 * over[q] / tot); printf("\n"); }

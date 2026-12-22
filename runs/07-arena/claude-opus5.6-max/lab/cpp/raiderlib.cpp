@@ -1,0 +1,4 @@
+#include "raider.h"
+static std::vector<Map> maps; extern "C" int rl_maps(const char* p) { maps = load_maps(p); return maps.size(); }
+extern "C" int rl_policy(int idx, const int* ow, const int* tr, int turn, int p, double a, double b, double c, const double* bias, int* out) { State s; s.reset(&maps[idx]); for (int i = 0; i < s.mp->n; i++) { s.owner[i] = ow[i]; s.troops[i] = tr[i]; } s.turn = turn; Orders o; raider_policy(s, p, RPar{a, b, c}, bias, o); for (int k = 0; k < o.k; k++) { out[3*k] = o.o[k].s; out[3*k+1] = o.o[k].d; out[3*k+2] = o.o[k].n; } return o.k; }
+extern "C" double rl_value(int idx, const int* ow, const int* tr, int turn, int p0, int p1, int me) { State s; s.reset(&maps[idx]); for (int i = 0; i < s.mp->n; i++) { s.owner[i] = ow[i]; s.troops[i] = tr[i]; } s.turn = turn; s.points[0] = p0; s.points[1] = p1; return raider_value(s, me); }
