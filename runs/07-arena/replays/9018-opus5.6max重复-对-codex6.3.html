@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《断粮》回放</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#ffffff; --ink:#1f2430; --soft:#667085; --line:#d5d9e0; --edge:#b6bcc8;
+          --a:#2f6fde; --b:#e8762b; --n:#c3c8d2; --cut:#d92d20; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d2029; --panel:#272b37; --ink:#eceef3; --soft:#a3a9b8; --line:#3a4050; --edge:#596075;
+            --a:#5b93f5; --b:#f2924f; --n:#6b7286; --cut:#ff6b5e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:20px 16px 32px; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--soft); margin:0 0 14px; }
+  .board { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; }
+  svg { display:block; width:100%; height:auto; }
+  .score { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+  .side { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 14px; border-left-width:6px; }
+  .side.a { border-left-color:var(--a); } .side.b { border-left-color:var(--b); }
+  .side b { font-size:16px; } .side .big { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .side span { color:var(--soft); margin-right:14px; font-variant-numeric:tabular-nums; }
+  .bar { display:flex; align-items:center; gap:10px; margin:10px 0; flex-wrap:wrap; }
+  button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px;
+           padding:5px 14px; cursor:pointer; }
+  button:hover { border-color:var(--soft); }
+  input[type=range] { flex:1; min-width:180px; accent-color:var(--a); }
+  .turn { font-variant-numeric:tabular-nums; min-width:92px; }
+  .verdict { font-weight:700; min-height:1.6em; }
+  .legend { color:var(--soft); font-size:14px; margin-top:14px; }
+  .legend li { margin:2px 0; }
+  .chart { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 8px 2px; margin-top:12px; }
+  .chart p { margin:0 6px 2px; color:var(--soft); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>《断粮》回放</h1>
+  <p class="sub" id="sub"></p>
+  <div class="board"><svg id="map" viewBox="0 0 1000 600" role="img" aria-label="地图"></svg></div>
+  <div class="bar">
+    <button id="play">播放</button><button id="prev">上一回合</button><button id="next">下一回合</button>
+    <span class="turn" id="turn"></span>
+    <input id="slider" type="range" min="0" value="0" step="1" aria-label="回合">
+    <label>速度 <select id="speed"><option value="700">慢</option><option value="350" selected>中</option><option value="120">快</option></select></label>
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="score">
+    <div class="side a"><b id="name0"></b><div class="big" id="pts0"></div><span id="own0"></span><span id="army0"></span><span id="cut0"></span></div>
+    <div class="side b"><b id="name1"></b><div class="big" id="pts1"></div><span id="own1"></span><span id="army1"></span><span id="cut1"></span></div>
+  </div>
+  <div class="chart"><p>累计积分走势</p><svg id="chart" viewBox="0 0 1000 150" role="img" aria-label="累计积分走势"></svg></div>
+  <ul class="legend">
+    <li>圆圈是据点，里面的数字是驻军。圈越大产能越高，每回合给占领者加 1 到 3 分，同时增兵。带双圈的是大本营，丢了立刻输。</li>
+    <li>蓝色和橙色是双方，灰色是还没人占的中立据点，有守军。</li>
+    <li>箭头是这一回合的调兵，旁边的数字是兵数。双方同时下令，互相看不到。</li>
+    <li>红色虚线圈住的据点被断了粮：它和自己的大本营之间的路被切断，不再得分，驻军每回合减少，减到 0 就丢掉。</li>
+    <li>100 回合后累计积分高的一方赢。</li>
+  </ul>
+</main>
+<script>
+const DATA = {"map": {"seed": 9018, "nodes": [{"id": 0, "x": 0.058, "y": 0.885, "value": 3}, {"id": 1, "x": 0.077, "y": 0.413, "value": 1}, {"id": 2, "x": 0.152, "y": 0.66, "value": 1}, {"id": 3, "x": 0.154, "y": 0.13, "value": 1}, {"id": 4, "x": 0.165, "y": 0.818, "value": 1}, {"id": 5, "x": 0.207, "y": 0.359, "value": 1}, {"id": 6, "x": 0.282, "y": 0.154, "value": 1}, {"id": 7, "x": 0.305, "y": 0.786, "value": 1}, {"id": 8, "x": 0.399, "y": 0.256, "value": 3}, {"id": 9, "x": 0.461, "y": 0.125, "value": 3}, {"id": 10, "x": 0.467, "y": 0.812, "value": 1}, {"id": 11, "x": 0.533, "y": 0.188, "value": 1}, {"id": 12, "x": 0.539, "y": 0.875, "value": 3}, {"id": 13, "x": 0.601, "y": 0.744, "value": 3}, {"id": 14, "x": 0.695, "y": 0.214, "value": 1}, {"id": 15, "x": 0.718, "y": 0.846, "value": 1}, {"id": 16, "x": 0.793, "y": 0.641, "value": 1}, {"id": 17, "x": 0.835, "y": 0.182, "value": 1}, {"id": 18, "x": 0.846, "y": 0.87, "value": 1}, {"id": 19, "x": 0.848, "y": 0.34, "value": 1}, {"id": 20, "x": 0.923, "y": 0.587, "value": 1}, {"id": 21, "x": 0.942, "y": 0.115, "value": 3}], "edges": [[0, 2], [0, 4], [1, 2], [1, 5], [2, 4], [2, 7], [3, 5], [3, 6], [4, 7], [5, 8], [6, 8], [7, 10], [8, 9], [8, 11], [9, 11], [10, 12], [10, 13], [11, 14], [12, 13], [13, 15], [13, 16], [14, 17], [14, 19], [15, 18], [16, 18], [16, 20], [17, 19], [17, 21], [19, 20], [19, 21]], "bases": [0, 21], "owner": [0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1], "troops": [20, 5, 7, 5, 9, 9, 5, 5, 11, 13, 7, 7, 13, 11, 5, 5, 9, 9, 5, 7, 5, 20]}, "frames": [{"turn": 0, "owner": [0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1], "troops": [20, 5, 7, 5, 9, 9, 5, 5, 11, 13, 7, 7, 13, 11, 5, 5, 9, 9, 5, 7, 5, 20], "points": [0, 0], "cut": [], "orders": [[[0, 2, 8], [0, 4, 10], [0, 2, 2]], [[21, 19, 20]]]}, {"turn": 1, "owner": [0, -1, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, 1], "troops": [3, 5, 4, 5, 2, 9, 5, 5, 11, 13, 7, 7, 13, 11, 5, 5, 9, 9, 5, 14, 5, 3], "points": [5, 4], "cut": [], "orders": [[[2, 7, 4], [4, 7, 2], [0, 2, 3]], [[19, 20, 6], [19, 14, 6], [21, 19, 3]]]}, {"turn": 2, "owner": [0, -1, 0, -1, 0, -1, -1, 0, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, 1], "troops": [3, 5, 4, 5, 1, 9, 5, 2, 11, 13, 7, 7, 13, 11, 2, 5, 9, 9, 5, 6, 2, 3], "points": [11, 10], "cut": [], "orders": [[[2, 7, 4], [4, 7, 1], [0, 2, 3]], [[19, 14, 6]]]}, {"turn": 3, "owner": [0, -1, 0, -1, 0, -1, -1, 0, -1, -1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, 1], "troops": [3, 5, 4, 5, 1, 9, 5, 8, 11, 13, 7, 7, 13, 11, 9, 5, 9, 9, 5, 1, 3, 6], "points": [17, 16], "cut": [], "orders": [[[7, 10, 8], [4, 7, 1], [0, 2, 3]], [[14, 11, 8], [21, 19, 6], [14, 19, 1]]]}, {"turn": 4, "owner": [0, -1, 0, -1, 0, -1, -1, 0, -1, -1, 0, 1, -1, -1, 1, -1, -1, -1, -1, 1, 1, 1], "troops": [3, 5, 8, 5, 1, 9, 5, 2, 11, 13, 2, 2, 13, 11, 1, 5, 9, 9, 5, 9, 4, 3], "points": [24, 23], "cut": [], "orders": [[[2, 1, 6], [7, 10, 2], [2, 1, 2], [4, 7, 1], [0, 4, 3]], [[19, 20, 9], [21, 19, 3], [20, 19, 3]]]}, {"turn": 5, "owner": [0, 0, 0, -1, 0, -1, -1, 0, -1, -1, 0, 1, -1, -1, 1, -1, -1, -1, -1, 1, 1, 1], "troops": [3, 4, 1, 5, 4, 9, 5, 2, 11, 13, 5, 3, 13, 11, 2, 5, 9, 9, 5, 7, 11, 3], "points": [32, 30], "cut": [], "orders": [[[7, 10, 2], [2, 1, 1], [4, 7, 4], [10, 7, 5]], [[20, 16, 10], [19, 14, 7], [21, 19, 3], [20, 19, 1]]]}, {"turn": 6, "owner": [0, 0, 0, -1, 0, -1, -1, 0, -1, -1, 0, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, 1], "troops": [6, 6, 1, 5, 1, 9, 5, 10, 11, 13, 3, 4, 13, 11, 10, 5, 2, 9, 5, 5, 1, 3], "points": [40, 38], "cut": [], "orders": [[[7, 10, 10], [2, 1, 1], [4, 7, 1], [0, 2, 6]], [[14, 11, 10], [19, 14, 5], [21, 19, 3]]]}, {"turn": 7, "owner": [0, 0, 0, -1, 0, -1, -1, 0, -1, -1, 0, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, 1], "troops": [3, 8, 7, 5, 1, 9, 5, 2, 11, 13, 14, 15, 13, 11, 6, 5, 3, 9, 5, 4, 2, 3], "points": [48, 46], "cut": [], "orders": [[[10, 12, 14], [7, 10, 2], [2, 7, 7], [4, 7, 1], [0, 2, 3], [1, 2, 8]], [[11, 9, 14], [14, 11, 6], [19, 20, 4], [21, 19, 3]]]}, {"turn": 8, "owner": [0, 0, 0, -1, 0, -1, -1, 0, -1, 1, 0, 1, 0, -1, 1, -1, 1, -1, -1, 1, 1, 1], "troops": [3, 1, 12, 5, 1, 9, 5, 9, 11, 4, 3, 8, 4, 11, 1, 5, 4, 9, 5, 4, 7, 3], "points": [59, 57], "cut": [], "orders": [[[7, 10, 9], [2, 7, 12], [4, 7, 1], [0, 2, 3]], [[11, 8, 8], [9, 8, 4], [20, 16, 7], [14, 11, 1], [19, 20, 4]]]}, {"turn": 9, "owner": [0, 0, 0, -1, 0, -1, -1, 0, 1, 1, 0, 1, 0, -1, 1, -1, 1, -1, -1, 1, 1, 1], "troops": [3, 2, 4, 5, 1, 9, 5, 14, 4, 3, 13, 2, 7, 11, 1, 5, 12, 9, 5, 1, 5, 6], "points": [70, 71], "cut": [], "orders": [[[7, 10, 14], [2, 7, 4], [4, 7, 1], [0, 2, 3]], [[16, 18, 6], [20, 16, 5], [19, 20, 1], [9, 8, 3], [11, 8, 2], [14, 11, 1]]]}, {"turn": 10, "owner": [0, 0, 0, -1, 0, -1, -1, 0, 1, 1, 0, 1, 0, -1, 1, -1, 1, -1, 1, 1, 1, 1], "troops": [3, 3, 4, 5, 1, 9, 5, 6, 12, 3, 28, 2, 10, 11, 1, 5, 12, 9, 2, 1, 2, 9], "points": [81, 86], "cut": [], "orders": [[[10, 13, 27], [10, 13, 1], [12, 13, 10], [7, 10, 6], [2, 7, 4], [4, 7, 1], [0, 2, 3]], [[8, 6, 6], [18, 16, 2], [20, 16, 2], [19, 20, 1], [9, 8, 3], [11, 8, 1], [14, 17, 1], [21, 17, 9], [11, 8, 1]]]}, {"turn": 11, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, -1, 1, 1, 1, 1, 1, 1], "troops": [3, 4, 4, 5, 1, 9, 2, 6, 14, 3, 7, 1, 3, 30, 1, 5, 17, 2, 1, 1, 2, 3], "points": [95, 103], "cut": [], "orders": [[[13, 16, 18], [13, 16, 12], [2, 1, 4], [10, 13, 7], [0, 2, 3], [4, 2, 1], [7, 2, 6]], [[18, 16, 1], [20, 16, 2], [19, 20, 1], [14, 19, 1], [17, 19, 2], [21, 19, 3], [11, 14, 1], [9, 11, 3], [6, 8, 2]]]}, {"turn": 12, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, -1, 0, 1, -1, 1, 1, 1], "troops": [3, 9, 11, 5, 1, 9, 1, 1, 19, 3, 1, 4, 6, 10, 2, 5, 11, 1, 0, 7, 2, 3], "points": [110, 118], "cut": [], "orders": [[[16, 18, 1], [16, 20, 3], [13, 15, 6], [16, 20, 7], [2, 1, 11], [13, 16, 4], [0, 2, 3], [4, 2, 1], [7, 2, 1], [10, 13, 1], [12, 13, 6]], [[19, 20, 7], [14, 19, 2], [17, 19, 1], [21, 19, 3], [11, 14, 4], [8, 11, 19], [9, 11, 3], [6, 8, 1], [20, 16, 2]]]}, {"turn": 13, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 21, 6, 5, 1, 9, 1, 1, 4, 3, 1, 23, 3, 10, 5, 2, 5, 1, 2, 7, 2, 3], "points": [128, 132], "cut": [], "orders": [[[16, 20, 5], [2, 1, 6], [13, 16, 10], [18, 16, 2], [0, 2, 3], [4, 2, 1], [7, 2, 1], [10, 13, 1], [12, 13, 3], [15, 13, 2]], [[6, 8, 1], [9, 8, 3], [11, 8, 14], [11, 8, 6], [14, 19, 5], [17, 19, 1], [21, 19, 3], [11, 14, 3], [19, 20, 7]]]}, {"turn": 14, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 28, 6, 5, 1, 9, 1, 1, 31, 3, 1, 1, 3, 9, 4, 1, 13, 1, 1, 10, 1, 3], "points": [146, 146], "cut": [], "orders": [[[16, 20, 13], [2, 1, 6], [13, 16, 9], [18, 16, 1], [0, 2, 3], [4, 2, 1], [7, 2, 1], [10, 13, 1], [12, 13, 3], [15, 13, 1]], [[8, 6, 5], [9, 8, 3], [14, 19, 4], [17, 19, 1], [21, 19, 3], [11, 14, 1], [19, 20, 10]]]}, {"turn": 15, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 35, 6, 5, 1, 9, 7, 1, 32, 3, 1, 1, 3, 8, 2, 1, 11, 1, 1, 9, 5, 3], "points": [164, 160], "cut": [], "orders": [[[16, 20, 11], [2, 1, 6], [13, 16, 8], [18, 16, 1], [0, 2, 3], [4, 2, 1], [7, 2, 1], [10, 13, 1], [12, 13, 3], [15, 13, 1]], [[14, 19, 2], [17, 19, 1], [21, 19, 3], [11, 14, 1], [9, 11, 3], [6, 8, 7]]]}, {"turn": 16, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 41, 6, 5, 1, 9, 1, 1, 40, 3, 1, 4, 3, 8, 2, 1, 10, 1, 1, 16, 17, 3], "points": [182, 174], "cut": [], "orders": [[[20, 19, 17], [16, 20, 10], [2, 1, 6], [13, 16, 8], [18, 16, 1], [0, 2, 3], [4, 2, 1], [7, 2, 1], [10, 13, 1], [12, 13, 3], [15, 13, 1]], [[14, 19, 2], [17, 19, 1], [21, 19, 3], [11, 14, 4], [9, 11, 3], [6, 8, 1]]]}, {"turn": 17, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 47, 6, 5, 1, 9, 1, 1, 41, 3, 1, 4, 3, 8, 5, 1, 10, 1, 1, 6, 11, 3], "points": [200, 188], "cut": [], "orders": [[[20, 19, 7], [20, 19, 4], [16, 20, 10], [2, 1, 6], [13, 16, 8], [18, 16, 1], [0, 2, 3], [4, 2, 1], [7, 2, 1], [10, 13, 1], [12, 13, 3], [15, 13, 1]], [[14, 19, 5], [17, 19, 1], [21, 19, 3], [11, 14, 4], [9, 11, 3], [6, 8, 1]]]}, {"turn": 18, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 53, 6, 5, 1, 9, 1, 1, 42, 3, 1, 4, 3, 8, 5, 1, 10, 1, 1, 5, 11, 3], "points": [218, 202], "cut": [], "orders": [[[20, 19, 6], [20, 19, 5], [16, 20, 10], [2, 1, 6], [13, 16, 8], [18, 16, 1], [0, 2, 3], [4, 2, 1], [7, 2, 1], [10, 7, 1], [12, 13, 3], [15, 13, 1]], [[14, 19, 5], [17, 19, 1], [21, 19, 3], [11, 14, 4], [9, 11, 3], [6, 8, 1]]]}, {"turn": 19, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 59, 6, 5, 1, 9, 1, 2, 43, 3, 1, 4, 3, 7, 5, 1, 10, 1, 1, 4, 11, 3], "points": [236, 216], "cut": [], "orders": [[[20, 19, 5], [20, 19, 6], [16, 20, 10], [2, 1, 6], [13, 16, 7], [18, 16, 1], [0, 2, 3], [4, 2, 1], [7, 2, 2], [10, 7, 1], [12, 13, 3], [15, 13, 1]], [[14, 19, 5], [17, 19, 1], [21, 19, 3], [11, 14, 4], [8, 11, 43], [9, 11, 3], [6, 8, 1], [19, 20, 4]]]}, {"turn": 20, "owner": [0, 0, 0, -1, 0, -1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 65, 7, 5, 1, 9, 1, 2, 4, 3, 1, 46, 3, 7, 5, 1, 9, 1, 1, 3, 11, 3], "points": [254, 230], "cut": [], "orders": [[[20, 19, 4], [1, 5, 15], [20, 19, 7], [1, 5, 50], [16, 20, 9], [2, 1, 7], [13, 16, 7], [18, 16, 1], [0, 2, 3], [4, 2, 1], [7, 2, 2], [10, 7, 1], [12, 13, 3], [15, 13, 1]], [[14, 19, 5], [17, 19, 1], [21, 19, 3], [11, 14, 46], [9, 11, 3], [6, 8, 1]]]}, {"turn": 21, "owner": [0, 0, 0, -1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 8, 7, 5, 1, 56, 1, 2, 8, 3, 1, 4, 3, 7, 46, 1, 9, 1, 1, 2, 10, 3], "points": [273, 244], "cut": [], "orders": [[[5, 8, 9], [20, 19, 5], [5, 3, 7], [20, 19, 5], [5, 8, 40], [16, 20, 9], [1, 5, 8], [13, 16, 7], [18, 16, 1], [2, 1, 7], [10, 13, 1], [12, 13, 3], [15, 13, 1], [0, 2, 3], [4, 2, 1], [7, 2, 2]], [[6, 8, 1], [9, 8, 3], [11, 14, 4], [14, 19, 46], [17, 19, 1], [21, 19, 3], [19, 20, 2]]]}, {"turn": 22, "owner": [0, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1], "troops": [3, 8, 7, 3, 1, 9, 0, 1, 40, 3, 1, 1, 3, 8, 5, 1, 9, 1, 1, 42, 10, 3], "points": [296, 254], "cut": [], "orders": [[[8, 9, 4], [8, 11, 2], [8, 6, 1], [16, 20, 9], [8, 11, 33], [13, 16, 8], [18, 16, 1], [5, 8, 9], [10, 13, 1], [12, 13, 3], [15, 13, 1], [1, 5, 8], [3, 5, 3], [7, 10, 1], [2, 1, 7], [4, 7, 1], [0, 2, 3]], [[17, 14, 1], [21, 17, 3], [19, 20, 42], [9, 11, 3], [14, 11, 5]]]}, {"turn": 23, "owner": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1], "troops": [3, 8, 4, 1, 1, 12, 2, 2, 12, 7, 2, 27, 3, 8, 2, 1, 10, 4, 1, 1, 24, 3], "points": [323, 261], "cut": [], "orders": [[[11, 14, 3], [11, 14, 24], [13, 16, 8], [18, 16, 1], [8, 11, 12], [9, 11, 7], [10, 13, 2], [12, 13, 3], [15, 13, 1], [5, 8, 12], [6, 8, 2], [7, 10, 2], [1, 5, 8], [3, 5, 1], [2, 7, 4], [4, 7, 1], [0, 2, 3]], [[21, 17, 3], [20, 16, 24], [17, 14, 4], [19, 14, 1]]]}, {"turn": 24, "owner": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1], "troops": [3, 1, 4, 1, 1, 10, 1, 6, 17, 3, 3, 20, 3, 9, 21, 1, 6, 4, 1, 1, 1, 3], "points": [350, 268], "cut": [], "orders": [[[14, 19, 2], [14, 17, 5], [13, 16, 7], [14, 17, 14], [11, 14, 20], [13, 16, 2], [18, 16, 1], [8, 11, 17], [9, 11, 3], [10, 13, 3], [12, 13, 3], [15, 13, 1], [5, 8, 10], [6, 8, 1], [7, 10, 6], [1, 5, 1], [3, 5, 1], [2, 7, 4], [4, 7, 1], [0, 2, 3]], [[20, 19, 1], [21, 17, 3], [16, 18, 2], [16, 13, 4], [19, 14, 1], [17, 19, 4]]]}, {"turn": 25, "owner": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 1, 1], "troops": [3, 1, 4, 1, 1, 3, 1, 6, 14, 3, 7, 21, 3, 10, 21, 1, 6, 17, 0, 5, 1, 3], "points": [378, 273], "cut": [], "orders": [[[17, 21, 17], [16, 20, 2], [16, 18, 1], [14, 19, 6]], [[20, 16, 1], [19, 21, 5], [21, 17, 3]]]}, {"turn": 26, "owner": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "troops": [3, 1, 4, 1, 1, 3, 1, 6, 14, 3, 7, 21, 3, 10, 15, 1, 3, 0, 1, 6, 1, 9], "points": [378, 273], "cut": [], "orders": [[], []]}], "names": ["opus5.6-max-r2", "codex-6.3"], "turns": 100, "verdict": "opus5.6-max-r2获胜：占领对方大本营，积分 378 比 273"};
+const NS = "http://www.w3.org/2000/svg";
+const map = document.getElementById("map"), chart = document.getElementById("chart");
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const X = n => 60 + n.x * 880, Y = n => 50 + n.y * 500, R = n => 15 + 5 * n.value;
+const el = (parent, tag, attrs, text) => {
+  const node = document.createElementNS(NS, tag);
+  for (const key in attrs) node.setAttribute(key, attrs[key]);
+  if (text !== undefined) node.textContent = text;
+  parent.appendChild(node);
+  return node;
+};
+const last = DATA.frames.length - 1;
+let at = 0, timer = null;
+
+function draw() {
+  const frame = DATA.frames[at], color = [css("--a"), css("--b")], neutral = css("--n");
+  map.replaceChildren();
+  const defs = el(map, "defs", {});
+  color.forEach((c, p) => el(el(defs, "marker", {id: "tip" + p, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6,
+    markerHeight: 6, orient: "auto-start-reverse"}), "path", {d: "M0,0 L10,5 L0,10 z", fill: c}));
+  for (const [a, b] of DATA.map.edges)
+    el(map, "line", {x1: X(DATA.map.nodes[a]), y1: Y(DATA.map.nodes[a]), x2: X(DATA.map.nodes[b]), y2: Y(DATA.map.nodes[b]),
+                     stroke: css("--edge"), "stroke-width": 2});
+  DATA.map.nodes.forEach((n, i) => {
+    const owner = frame.owner[i], fill = owner < 0 ? neutral : color[owner];
+    if (DATA.map.bases.includes(i))
+      el(map, "circle", {cx: X(n), cy: Y(n), r: R(n) + 6, fill: "none", stroke: color[DATA.map.bases.indexOf(i)], "stroke-width": 3});
+    el(map, "circle", {cx: X(n), cy: Y(n), r: R(n), fill, stroke: css("--panel"), "stroke-width": 2});
+    if (frame.cut.includes(i))
+      el(map, "circle", {cx: X(n), cy: Y(n), r: R(n) + 5, fill: "none", stroke: css("--cut"), "stroke-width": 3, "stroke-dasharray": "5 4"});
+    el(map, "text", {x: X(n), y: Y(n) + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700,
+                     fill: owner < 0 ? css("--ink") : "#fff"}, frame.troops[i]);
+  });
+  frame.orders.forEach((orders, p) => {
+    for (const [src, dst, count] of orders) {
+      const a = DATA.map.nodes[src], b = DATA.map.nodes[dst];
+      const dx = X(b) - X(a), dy = Y(b) - Y(a), len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+      const ox = -uy * 7, oy = ux * 7;   // 往行进方向的一侧偏一点，对向的两支队伍不会叠在一起
+      const x1 = X(a) + ux * (R(a) + 3) + ox, y1 = Y(a) + uy * (R(a) + 3) + oy;
+      const x2 = X(b) - ux * (R(b) + 6) + ox, y2 = Y(b) - uy * (R(b) + 6) + oy;
+      el(map, "line", {x1, y1, x2, y2, stroke: color[p], "stroke-width": 3.5, "marker-end": `url(#tip${p})`});
+      const lx = x1 + (x2 - x1) * 0.5 + ox * 1.6, ly = y1 + (y2 - y1) * 0.5 + oy * 1.6;
+      el(map, "text", {x: lx, y: ly + 5, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: color[p],
+                       stroke: css("--panel"), "stroke-width": 4, "paint-order": "stroke"}, count);
+    }
+  });
+  for (const p of [0, 1]) {
+    const mine = frame.owner.map((o, i) => o === p ? i : -1).filter(i => i >= 0);
+    document.getElementById("pts" + p).textContent = frame.points[p] + " 分";
+    document.getElementById("own" + p).textContent = "据点 " + mine.length;
+    document.getElementById("army" + p).textContent = "兵力 " + mine.reduce((sum, i) => sum + frame.troops[i], 0);
+    const cut = mine.filter(i => frame.cut.includes(i)).length;
+    document.getElementById("cut" + p).textContent = cut ? "断粮 " + cut : "";
+  }
+  document.getElementById("turn").textContent = `回合 ${frame.turn} / ${DATA.turns}`;
+  document.getElementById("slider").value = at;
+  document.getElementById("verdict").textContent = at === last ? DATA.verdict : "";
+  drawChart();
+}
+
+function drawChart() {
+  chart.replaceChildren();
+  const top = Math.max(1, ...DATA.frames.map(f => Math.max(...f.points)));
+  const px = i => 10 + 980 * i / Math.max(1, last), py = v => 140 - 125 * v / top;
+  [css("--a"), css("--b")].forEach((c, p) =>
+    el(chart, "polyline", {points: DATA.frames.map((f, i) => `${px(i)},${py(f.points[p])}`).join(" "), fill: "none",
+                           stroke: c, "stroke-width": 2.5}));
+  el(chart, "line", {x1: px(at), y1: 6, x2: px(at), y2: 144, stroke: css("--soft"), "stroke-width": 1.5, "stroke-dasharray": "4 4"});
+}
+
+function go(to) { at = Math.max(0, Math.min(last, to)); draw(); }
+function stop() { clearInterval(timer); timer = null; document.getElementById("play").textContent = "播放"; }
+function start() {
+  if (at === last) at = 0;
+  document.getElementById("play").textContent = "暂停";
+  timer = setInterval(() => { if (at >= last) stop(); else go(at + 1); }, +document.getElementById("speed").value);
+}
+document.getElementById("play").onclick = () => timer ? stop() : start();
+document.getElementById("prev").onclick = () => { stop(); go(at - 1); };
+document.getElementById("next").onclick = () => { stop(); go(at + 1); };
+document.getElementById("slider").oninput = event => { stop(); go(+event.target.value); };
+document.getElementById("speed").onchange = () => { if (timer) { stop(); start(); } };
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") { stop(); go(at - 1); }
+  if (event.key === "ArrowRight") { stop(); go(at + 1); }
+  if (event.key === " ") { event.preventDefault(); timer ? stop() : start(); }
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+document.getElementById("slider").max = last;
+document.getElementById("sub").textContent = `${DATA.names[0]}（蓝）对 ${DATA.names[1]}（橙） · 地图种子 ${DATA.map.seed}`;
+DATA.names.forEach((name, p) => document.getElementById("name" + p).textContent = name);
+draw();
+</script>
+</body>
+</html>
