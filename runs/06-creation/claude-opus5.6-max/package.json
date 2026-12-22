@@ -1,0 +1,31 @@
+{
+  "name": "jinnang",
+  "private": true,
+  "version": "1.0.0",
+  "description": "锦囊：把打动你的话，留给用得上它的那一刻。本地浏览器应用。",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "bench": "node test/bench/run.mjs test/bench/heldout.json",
+    "e2e": "node test/e2e/run.mjs"
+  },
+  "dependencies": {
+    "@preact/signals": "2.12.0",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-serif-sc": "5.3.2",
+    "@types/node": "26.6.12",
+    "lxgw-wenkai-webfont": "1.7.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

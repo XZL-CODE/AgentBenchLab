@@ -1,0 +1,18 @@
+{
+  "name": "锦囊",
+  "short_name": "锦囊",
+  "description": "把打动你的话，留给用得上它的那一刻。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e6ecea",
+  "theme_color": "#e6ecea",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "装一只", "url": "./#/add" }]
+}
