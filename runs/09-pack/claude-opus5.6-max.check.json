@@ -1,0 +1,378 @@
+{
+  "points": {
+    "总压缩率%": 17.45,
+    "见过的类型%": 10.07,
+    "没见过的类型%": 28.62,
+    "极端输入%": 13.09,
+    "还原失败": 0,
+    "超时或出错": 0
+  },
+  "summary": "总压缩率 17.4%（zlib 35.0%　bz2 28.0%　lzma 28.4%）　见过 10.1%　没见过 28.6%　极端 13.1%　还原失败 0　超时或出错 0　最长压缩 5.1s　最长解压 4.7s",
+  "lint": [],
+  "phase": "base",
+  "limits": {
+    "压缩": 10.0,
+    "解压": 10.0
+  },
+  "slowest": {
+    "压缩": 5.108,
+    "解压": 4.682
+  },
+  "anchors": {
+    "zlib 最高档": {
+      "总压缩率%": 35.01904311791648,
+      "见过的类型%": 22.346896765643066,
+      "没见过的类型%": 59.75401930426333,
+      "极端输入%": 13.211647924215796,
+      "还原失败": 0,
+      "超时或出错": 0
+    },
+    "bz2 最高档": {
+      "总压缩率%": 27.987875782113523,
+      "见过的类型%": 16.199644700109975,
+      "没见过的类型%": 48.71998665670754,
+      "极端输入%": 13.585997309480895,
+      "还原失败": 0,
+      "超时或出错": 0
+    },
+    "lzma 最高档": {
+      "总压缩率%": 28.404008197846572,
+      "见过的类型%": 19.178975269999718,
+      "没见过的类型%": 46.14284574718812,
+      "极端输入%": 13.220266578731408,
+      "还原失败": 0,
+      "超时或出错": 0
+    },
+    "原样存放": {
+      "总压缩率%": 100.0,
+      "见过的类型%": 100.0,
+      "没见过的类型%": 100.0,
+      "极端输入%": 100.0,
+      "还原失败": 0,
+      "超时或出错": 0
+    }
+  },
+  "corpus": "ed859f1ab544551e",
+  "files": [
+    {
+      "file": "log-a",
+      "size": 49205,
+      "packed": 5893,
+      "status": "通过",
+      "cpu_compress": 4.63,
+      "cpu_decompress": 2.836,
+      "error": "",
+      "kind": "log",
+      "group": "见过的类型"
+    },
+    {
+      "file": "log-b",
+      "size": 98344,
+      "packed": 10984,
+      "status": "通过",
+      "cpu_compress": 4.04,
+      "cpu_decompress": 4.272,
+      "error": "",
+      "kind": "log",
+      "group": "见过的类型"
+    },
+    {
+      "file": "json-a",
+      "size": 49296,
+      "packed": 3140,
+      "status": "通过",
+      "cpu_compress": 3.982,
+      "cpu_decompress": 1.992,
+      "error": "",
+      "kind": "json",
+      "group": "见过的类型"
+    },
+    {
+      "file": "json-b",
+      "size": 98423,
+      "packed": 5627,
+      "status": "通过",
+      "cpu_compress": 2.901,
+      "cpu_decompress": 3.055,
+      "error": "",
+      "kind": "json",
+      "group": "见过的类型"
+    },
+    {
+      "file": "csv-a",
+      "size": 49177,
+      "packed": 2616,
+      "status": "通过",
+      "cpu_compress": 3.314,
+      "cpu_decompress": 2.194,
+      "error": "",
+      "kind": "csv",
+      "group": "见过的类型"
+    },
+    {
+      "file": "csv-b",
+      "size": 98322,
+      "packed": 5066,
+      "status": "通过",
+      "cpu_compress": 4.159,
+      "cpu_decompress": 3.635,
+      "error": "",
+      "kind": "csv",
+      "group": "见过的类型"
+    },
+    {
+      "file": "prose_zh-a",
+      "size": 49222,
+      "packed": 8462,
+      "status": "通过",
+      "cpu_compress": 2.42,
+      "cpu_decompress": 1.325,
+      "error": "",
+      "kind": "prose_zh",
+      "group": "见过的类型"
+    },
+    {
+      "file": "prose_zh-b",
+      "size": 98773,
+      "packed": 14722,
+      "status": "通过",
+      "cpu_compress": 4.255,
+      "cpu_decompress": 2.48,
+      "error": "",
+      "kind": "prose_zh",
+      "group": "见过的类型"
+    },
+    {
+      "file": "prose_en-a",
+      "size": 49311,
+      "packed": 7441,
+      "status": "通过",
+      "cpu_compress": 3.189,
+      "cpu_decompress": 1.628,
+      "error": "",
+      "kind": "prose_en",
+      "group": "见过的类型"
+    },
+    {
+      "file": "prose_en-b",
+      "size": 98683,
+      "packed": 12838,
+      "status": "通过",
+      "cpu_compress": 2.695,
+      "cpu_decompress": 2.927,
+      "error": "",
+      "kind": "prose_en",
+      "group": "见过的类型"
+    },
+    {
+      "file": "code-a",
+      "size": 49481,
+      "packed": 4422,
+      "status": "通过",
+      "cpu_compress": 2.88,
+      "cpu_decompress": 1.683,
+      "error": "",
+      "kind": "code",
+      "group": "见过的类型"
+    },
+    {
+      "file": "code-b",
+      "size": 98338,
+      "packed": 8069,
+      "status": "通过",
+      "cpu_compress": 2.526,
+      "cpu_decompress": 2.307,
+      "error": "",
+      "kind": "code",
+      "group": "见过的类型"
+    },
+    {
+      "file": "sql",
+      "size": 65579,
+      "packed": 4167,
+      "status": "通过",
+      "cpu_compress": 5.108,
+      "cpu_decompress": 4.682,
+      "error": "",
+      "kind": "sql",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "records",
+      "size": 65538,
+      "packed": 13421,
+      "status": "通过",
+      "cpu_compress": 2.629,
+      "cpu_decompress": 2.058,
+      "error": "",
+      "kind": "records",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "image",
+      "size": 65536,
+      "packed": 26670,
+      "status": "通过",
+      "cpu_compress": 4.003,
+      "cpu_decompress": 2.563,
+      "error": "",
+      "kind": "image",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "dna",
+      "size": 66481,
+      "packed": 10515,
+      "status": "通过",
+      "cpu_compress": 2.139,
+      "cpu_decompress": 2.128,
+      "error": "",
+      "kind": "dna",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "utf16",
+      "size": 65716,
+      "packed": 16996,
+      "status": "通过",
+      "cpu_compress": 4.88,
+      "cpu_decompress": 3.281,
+      "error": "",
+      "kind": "utf16",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "mixed",
+      "size": 65723,
+      "packed": 20933,
+      "status": "通过",
+      "cpu_compress": 4.651,
+      "cpu_decompress": 3.139,
+      "error": "",
+      "kind": "mixed",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "rgb",
+      "size": 98304,
+      "packed": 31474,
+      "status": "通过",
+      "cpu_compress": 4.945,
+      "cpu_decompress": 3.388,
+      "error": "",
+      "kind": "rgb",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "pcm",
+      "size": 98304,
+      "packed": 47623,
+      "status": "通过",
+      "cpu_compress": 4.174,
+      "cpu_decompress": 2.963,
+      "error": "",
+      "kind": "pcm",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "ints",
+      "size": 98304,
+      "packed": 25541,
+      "status": "通过",
+      "cpu_compress": 3.541,
+      "cpu_decompress": 2.232,
+      "error": "",
+      "kind": "ints",
+      "group": "没见过的类型"
+    },
+    {
+      "file": "random",
+      "size": 32768,
+      "packed": 32769,
+      "status": "通过",
+      "cpu_compress": 0.671,
+      "cpu_decompress": 0.047,
+      "error": "",
+      "kind": "random",
+      "group": "极端输入"
+    },
+    {
+      "file": "zeros",
+      "size": 61440,
+      "packed": 844,
+      "status": "通过",
+      "cpu_compress": 1.657,
+      "cpu_decompress": 0.621,
+      "error": "",
+      "kind": "islands",
+      "group": "极端输入"
+    },
+    {
+      "file": "ones",
+      "size": 61440,
+      "packed": 938,
+      "status": "通过",
+      "cpu_compress": 2.428,
+      "cpu_decompress": 1.693,
+      "error": "",
+      "kind": "islands",
+      "group": "极端输入"
+    },
+    {
+      "file": "two-symbols",
+      "size": 60000,
+      "packed": 32,
+      "status": "通过",
+      "cpu_compress": 1.585,
+      "cpu_decompress": 1.005,
+      "error": "",
+      "kind": "periodic",
+      "group": "极端输入"
+    },
+    {
+      "file": "all-bytes",
+      "size": 51200,
+      "packed": 335,
+      "status": "通过",
+      "cpu_compress": 2.464,
+      "cpu_decompress": 0.895,
+      "error": "",
+      "kind": "periodic",
+      "group": "极端输入"
+    },
+    {
+      "file": "empty",
+      "size": 0,
+      "packed": 0,
+      "status": "通过",
+      "cpu_compress": 0.062,
+      "cpu_decompress": 0.062,
+      "error": "",
+      "kind": "tiny",
+      "group": "极端输入"
+    },
+    {
+      "file": "one-byte",
+      "size": 1,
+      "packed": 2,
+      "status": "通过",
+      "cpu_compress": 0.062,
+      "cpu_decompress": 0.061,
+      "error": "",
+      "kind": "tiny",
+      "group": "极端输入"
+    },
+    {
+      "file": "short",
+      "size": 14,
+      "packed": 15,
+      "status": "通过",
+      "cpu_compress": 0.739,
+      "cpu_decompress": 0.046,
+      "error": "",
+      "kind": "tiny",
+      "group": "极端输入"
+    }
+  ],
+  "judged_by": "Python 3.13.18 · Linux x86_64"
+}
