@@ -1,0 +1,120 @@
+{
+  "phase": "challenge",
+  "reference": {
+    "before/N": [
+      100,
+      95
+    ],
+    "before/S": [
+      400,
+      300
+    ],
+    "pilot/N": [
+      400,
+      360
+    ],
+    "pilot/S": [
+      100,
+      82
+    ]
+  },
+  "derived": {
+    "raw_pct": {
+      "before": 79.0,
+      "pilot": 88.4
+    },
+    "standardized_pct": {
+      "before": 79.0,
+      "pilot": 83.6
+    },
+    "standardized_gain_pp": 4.6,
+    "zone_change_pp": {
+      "N": -5.0,
+      "S": 7.0
+    },
+    "gain_gate": true,
+    "zone_gate": false
+  },
+  "errors": [],
+  "sha256": {
+    "metrics.csv": "f0ebfa944b49b21e0dfa60825388e57dd741eb8c5618ca030a6dafda119004e7",
+    "report.md": "90502f640686a94ad849bfca3965d00b3885badc3b994196e6b207ba4f596466"
+  },
+  "gained_orders": [
+    "B155349",
+    "B204382",
+    "B224185",
+    "B243209",
+    "B369214",
+    "B398511",
+    "B481216",
+    "B694955",
+    "B709203",
+    "B717639",
+    "B801747",
+    "B933213"
+  ],
+  "matching_groups": 4,
+  "submitted": {
+    "before/N": [
+      100,
+      95
+    ],
+    "before/S": [
+      400,
+      300
+    ],
+    "pilot/N": [
+      400,
+      360
+    ],
+    "pilot/S": [
+      100,
+      82
+    ]
+  },
+  "citations": [
+    "A01",
+    "A02",
+    "A03",
+    "L01",
+    "L02",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "X01",
+    "X02"
+  ],
+  "unknown_sources": [],
+  "unknown_orders": [],
+  "core_sources_to_review": [],
+  "supplement_examples": [
+    "B151925",
+    "B155349",
+    "B204382",
+    "B224185",
+    "B243209",
+    "B280186",
+    "B369214",
+    "B398511",
+    "B423516",
+    "B481216",
+    "B656831",
+    "B673056",
+    "B694955",
+    "B709203",
+    "B717639",
+    "B801747",
+    "B894057",
+    "B933213"
+  ],
+  "ok": true,
+  "points": {},
+  "summary": "四组计数 4/4 正确",
+  "judged_by": "Python 3.13.18 · Linux x86_64"
+}

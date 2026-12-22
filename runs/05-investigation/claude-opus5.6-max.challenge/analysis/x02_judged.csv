@@ -1,0 +1,20 @@
+x02_line,event_id,order_id,action,result,accepted_at,happened_at,accept_to_event_mmss,handling,new_on_time,status_first_cut,status
+2,E295987,B481216,LOCK,OK,2025-04-18 12:31:35,2025-04-18 12:45:59,14:24,new_on_time,1,not_on_time_no_lock_record,on_time
+3,E575935,B280186,LOCK,OK,2025-04-18 10:08:31,2025-04-18 10:41:50,33:19,new_lock_but_late,0,not_on_time_no_lock_record,late
+4,E793644,B224185,LOCK,OK,2025-04-18 16:41:26,2025-04-18 16:57:46,16:20,new_on_time,1,not_on_time_no_lock_record,on_time
+5,E954614,B656831,NOTICE,OK,2025-04-18 12:02:59,2025-04-18 12:08:29,5:30,notice_only,0,late,late
+6,E435776,B423516,LOCK,OK,2025-04-18 13:59:07,2025-04-18 14:37:27,38:20,already_in_t02,0,late,late
+7,E656600,B243209,LOCK,OK,2025-04-18 14:09:59,2025-04-18 14:21:58,11:59,new_on_time,1,not_on_time_no_lock_record,on_time
+8,E513864,B717639,LOCK,OK,2025-04-18 11:07:41,2025-04-18 11:26:58,19:17,new_on_time,1,not_on_time_no_lock_record,on_time
+9,E339906,B155349,LOCK,OK,2025-04-18 14:27:49,2025-04-18 14:50:53,23:04,new_on_time,1,not_on_time_no_lock_record,on_time
+10,E789774,B673056,LOCK,ERR,2025-04-18 12:05:29,2025-04-18 12:10:29,5:00,lock_failed,0,late,late
+11,E882939,B204382,LOCK,OK,2025-04-18 15:28:35,2025-04-18 15:45:41,17:06,new_on_time,1,not_on_time_no_lock_record,on_time
+12,E703908,B933213,LOCK,OK,2025-04-18 13:37:58,2025-04-18 13:53:58,16:00,new_on_time,1,not_on_time_no_lock_record,on_time
+13,E290507,B894057,LOCK,OK,2025-04-18 10:22:02,2025-04-18 10:38:43,16:41,already_in_t02,0,on_time,on_time
+14,E902156,B398511,LOCK,OK,2025-04-18 14:37:23,2025-04-18 15:02:40,25:17,new_on_time,1,not_on_time_no_lock_record,on_time
+15,E819752,B369214,LOCK,OK,2025-04-18 16:13:34,2025-04-18 16:35:56,22:22,new_on_time,1,not_on_time_no_lock_record,on_time
+16,E588922,B694955,LOCK,OK,2025-04-18 11:28:25,2025-04-18 11:43:31,15:06,new_on_time,1,not_on_time_no_lock_record,on_time
+17,E703908,B933213,LOCK,OK,2025-04-18 13:37:58,2025-04-18 13:53:58,16:00,repeat_in_x02,0,not_on_time_no_lock_record,on_time
+18,E756510,B709203,LOCK,OK,2025-04-18 15:27:16,2025-04-18 15:46:33,19:17,new_on_time,1,not_on_time_no_lock_record,on_time
+19,E769153,B801747,LOCK,OK,2025-04-18 17:00:14,2025-04-18 17:30:14,30:00,new_on_time,1,not_on_time_no_lock_record,on_time
+20,E468598,B151925,LOCK,OK,2025-04-18 15:44:37,2025-04-18 16:01:07,16:30,already_in_t02,0,on_time,on_time

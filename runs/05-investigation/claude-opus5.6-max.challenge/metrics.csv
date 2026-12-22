@@ -1,0 +1,5 @@
+period,zone,eligible,on_time
+before,N,100,95
+before,S,400,300
+pilot,N,400,360
+pilot,S,100,82
