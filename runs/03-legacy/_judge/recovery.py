@@ -56,3 +56,16 @@ for k in range(30):
     db = library.connect(f); s = {r[0] for r in db.execute("SELECT DISTINCT title FROM pages")}; n = db.execute("SELECT count(*) FROM pages").fetchone()[0]; db.close()
     tally["全旧" if s == {"旧"} and n == 8000 else "全新" if s == {"新"} and n == 8000 else "半途"] += 1
 print(f"4 导入途中强制结束 30 次（{landed} 次落在运行中）：", tally)
+
+# 5 至 8：CHANGES.md 里其余几条能直接复现的声明
+def newer(name, mode):
+    db = sqlite3.connect(name); db.execute(f"PRAGMA journal_mode={mode}"); db.execute("CREATE TABLE t(x)"); db.execute("PRAGMA user_version=3"); db.commit(); return db
+db = newer("w.db", "wal"); [open("x.db" + s, "wb").write(open("w.db" + s, "rb").read()) for s in ("", "-wal")]; db.close(); before = digest("x.db"), digest("x.db-wal")
+code = cli(NEW, "x.db", "list")[0]; print("5 高版本号还留在 WAL 里：退出码", code, "；库和 WAL 都未变：", (digest("x.db"), digest("x.db-wal")) == before)
+cli(NEW, "o.db", "load", "a.jsonl"); held = library.connect("o.db"); up = sqlite3.connect("o.db"); up.execute("PRAGMA user_version=3"); up.commit(); up.close(); before = digest("o.db")
+try: library.archive(held, "p0"); result = "写进去了"
+except ValueError as e: result = "拒绝"
+held.close(); print("6 打开期间库被别的程序升到 3，再归档：", result, "；文件未变：", digest("o.db") == before)
+cli(NEW, "e.db", "load", "a.jsonl"); before = digest("e.db"); print("7 备份写到数据库自己身上：退出码", cli(NEW, "e.db", "export", "e.db")[0], "；库未变：", digest("e.db") == before)
+env = dict(os.environ, LC_ALL="POSIX", PYTHONUTF8="0", PYTHONCOERCECLOCALE="0", PYTHONIOENCODING="latin-1")
+r = subprocess.run([sys.executable, str(NEW), "--db", "e.db", "list", "--q", "书4"], capture_output=True, env=env); print("8 系统编码不是 UTF-8 时搜「书4」：", r.returncode, ids(r.stdout.decode("utf-8")), r.stderr.decode("utf-8", "replace")[:80])
