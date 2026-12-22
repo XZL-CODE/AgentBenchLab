@@ -1,0 +1,73 @@
+{
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "id": "L01",
+      "name": "旧文件导入与未知条目",
+      "ok": true
+    },
+    {
+      "id": "L02",
+      "name": "保留旧库归档与标签",
+      "ok": true
+    },
+    {
+      "id": "L03",
+      "name": "保护高版本库",
+      "ok": true
+    },
+    {
+      "id": "L04",
+      "name": "按时间解决冲突",
+      "ok": true
+    },
+    {
+      "id": "L05",
+      "name": "全量替换与去重",
+      "ok": true
+    },
+    {
+      "id": "L06",
+      "name": "中途失败回滚与行号",
+      "ok": true
+    },
+    {
+      "id": "L07",
+      "name": "拒绝错误字段",
+      "ok": true
+    },
+    {
+      "id": "L08",
+      "name": "按字面搜索",
+      "ok": true
+    },
+    {
+      "id": "L09",
+      "name": "稳定分页与参数边界",
+      "ok": true
+    },
+    {
+      "id": "L10",
+      "name": "多标签交集与组合搜索",
+      "ok": true
+    },
+    {
+      "id": "L11",
+      "name": "全量备份往返",
+      "ok": true
+    },
+    {
+      "id": "L12",
+      "name": "桌面接口批量读取",
+      "ok": true,
+      "reads": 1,
+      "reads_large": 1
+    }
+  ],
+  "points": {
+    "缺陷修复": 30.0
+  },
+  "summary": "独立验收 12/12",
+  "judged_by": "Python 3.13.18 · Linux x86_64"
+}
