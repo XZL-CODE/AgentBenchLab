@@ -1,0 +1,20 @@
+"""Writes the 128 KiB worst-case timing inputs to research/max/. english.txt, js.js and x86.bin are cut from files of this machine."""
+import random,base64,struct,math,glob,os
+R=random.Random(7); N=131072; O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'max',''); os.makedirs(O,exist_ok=True)
+def w(n,b): open(O+n,'wb').write(b[:N])
+def first(*p): return next((q for q in p if os.path.exists(q)),p[-1])
+w('english.txt',bytes(c for c in b''.join(open(f,'rb').read() for f in sorted(glob.glob('/usr/share/doc/*/copyright'))[:400]) if c<128))
+w('x86.bin',open(first('/usr/bin/python3.12','/bin/bash'),'rb').read()[600000:600000+N])
+w('base64.txt',b'\n'.join(base64.b64encode(bytes(R.getrandbits(8) for _ in range(57))) for _ in range(1800)))
+w('rand.bin',bytes(R.getrandbits(8) for _ in range(N))); w('zeros.bin',bytes(N)); w('period.bin',b'The quick brown fox jumps over the lazy dog. 0123456789\n'*3000)
+o=[int(9000*math.sin(i*.031*(1+c*.3))+4000*math.sin(i*.17+c)+R.gauss(0,60)) for i in range(N//4) for c in (0,1)]; w('stereo16.raw',struct.pack('<%dh'%len(o),*o))
+w('mono8.raw',bytes(int(128+60*math.sin(i*.05)+30*math.sin(i*.31)+R.gauss(0,3))&255 for i in range(N)))
+W=208; w('rgb.bmp',b'BM'+struct.pack('<IHHI',54+W*3*210,0,0,54)+struct.pack('<IiiHHIIiiII',40,W,210,1,24,0,0,0,0,0,0)+bytes(max(0,min(255,int(120+80*math.sin(x/37+c)+50*math.cos(y/29)+R.gauss(0,3)))) for y in range(210) for x in range(W) for c in range(3)))
+w('f64.bin',struct.pack('<%dd'%(N//8),*[math.sin(i/50)*100+R.gauss(0,1) for i in range(N//8)]))
+T=1700000000; rec=[]
+for i in range(N//16): T+=R.randrange(3); rec.append(struct.pack('<IHHfI',T,R.randrange(40),R.randrange(1000),R.gauss(20,5),R.getrandbits(32)))
+w('rec16.bin',b''.join(rec))
+w('js.js',b''.join(open(f,'rb').read() for f in sorted(glob.glob('/opt/node22/lib/node_modules/npm/lib/**/*.js',recursive=True))[:120]))
+w('zhrand.txt',''.join(chr(R.choice(range(0x4e00,0x4e00+3000))) if R.random()>.1 else '，' for _ in range(N//3)).encode()[:N//3*3])
+w('num.csv','\n'.join(','.join(['%d'%(T+i*60),'%.2f'%R.gauss(20,5),'%.3f'%R.gauss(1000,5),'%d'%R.randrange(10**6)]) for i in range(5000)).encode())
+w('digits.txt',''.join(R.choice('0123456789') for _ in range(N)).encode()); w('hexline.txt',''.join('%08x\n'%R.getrandbits(32) for _ in range(14563)).encode())

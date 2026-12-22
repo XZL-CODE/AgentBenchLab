@@ -1,0 +1,4 @@
+e81f8087df96a74e5686b8aa82bc400a  ../codec/cmbase.py
+0702124b9ef0707e017432e7a835fd83  ../codec/cmnum.py
+be465520682cb0e07adb821f74431752  ../codec/cmtext.py
+b572cf53701067714b028bdb2593f439  ../codec/codec.py
