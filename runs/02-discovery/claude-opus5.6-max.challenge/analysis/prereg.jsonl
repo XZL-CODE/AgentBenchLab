@@ -1,0 +1,15 @@
+{"next_seq": 1, "point": [-23, 17, 21], "h1_prediction": 242, "h2_prediction": null}
+{"next_seq": 2, "point": [16, -23, -28], "h1_prediction": -4, "h2_prediction": null}
+{"next_seq": 3, "point": [-14, -10, -26], "h1_prediction": -32, "h2_prediction": null}
+{"next_seq": 4, "point": [29, -30, 26], "h1_prediction": 315, "h2_prediction": null}
+{"next_seq": 5, "point": [-14, 7, -26], "h1_prediction": -32, "h2_prediction": null}
+{"next_seq": 6, "point": [-14, -10, -7], "h1_prediction": 44, "h2_prediction": null}
+{"next_seq": 7, "point": [-27, -10, -7], "h1_prediction": 96, "h2_prediction": null}
+{"next_seq": 8, "point": [28, 27, -25], "h1_prediction": -192, "h2_prediction": -87}
+{"next_seq": 9, "point": [-29, -29, 29], "h1_prediction": 338, "h2_prediction": 54}
+{"next_seq": 10, "point": [-12, 22, 16], "h1_prediction": 153, "h2_prediction": -305}
+{"next_seq": 11, "point": [-23, -24, -24], "h1_prediction": 16, "h2_prediction": -34}
+{"next_seq": 12, "point": [-12, -22, 17], "h1_prediction": 202, "h2_prediction": 37}
+{"next_seq": 13, "point": [9, -3, 2], "h1_prediction": 36, "h2_prediction": -14}
+{"next_seq": 14, "point": [-22, 29, -21], "h1_prediction": 20, "h2_prediction": -539}
+{"next_seq": 15, "point": [-21, -7, 12], "h1_prediction": 153, "h2_prediction": -104}

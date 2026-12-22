@@ -1,0 +1,4 @@
+[
+ {"code": "XINREN5", "amount": 500, "min_spend": 3000, "expires": "2027-01-31"},
+ {"code": "MAN80J10", "amount": 1000, "min_spend": 8000, "expires": "2026-12-31"}
+]
