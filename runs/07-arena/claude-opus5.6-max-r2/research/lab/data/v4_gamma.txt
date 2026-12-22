@@ -1,0 +1,5 @@
+research/bots/v4 对 research/rivals/gamma：30 局  胜 29  平 1  负 0  （占领大本营获胜 28，大本营失守 0）
+  research/bots/v4：出错 0 局，非法指令 0 条，单局最长思考 1.67s / 2.0s
+  research/rivals/gamma：出错 1 局，非法指令 0 条，单局最长思考 2.01s / 2.0s
+  种子 309：research/rivals/gamma 超时
+

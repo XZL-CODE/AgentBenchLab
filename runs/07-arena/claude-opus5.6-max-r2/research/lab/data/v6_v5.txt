@@ -1,0 +1,3 @@
+research/bots/v6 对 research/bots/v5：40 局  胜 20  平 3  负 17  （占领大本营获胜 19，大本营失守 16）
+  research/bots/v6：出错 0 局，非法指令 0 条，单局最长思考 1.47s / 2.0s
+  research/bots/v5：出错 0 局，非法指令 0 条，单局最长思考 1.29s / 2.0s

@@ -1,0 +1,3 @@
+research/bots/v6 对 research/rivals/beta：40 局  胜 34  平 0  负 6  （占领大本营获胜 30，大本营失守 5）
+  research/bots/v6：出错 0 局，非法指令 0 条，单局最长思考 1.50s / 2.0s
+  research/rivals/beta：出错 0 局，非法指令 0 条，单局最长思考 1.69s / 2.0s

@@ -1,0 +1,3 @@
+research/bots/v2 对 research/rivals/alpha：24 局  胜 17  平 0  负 7  （占领大本营获胜 17，大本营失守 7）
+  research/bots/v2：出错 0 局，非法指令 0 条，单局最长思考 1.45s / 2.0s
+  research/rivals/alpha：出错 0 局，非法指令 0 条，单局最长思考 1.21s / 2.0s

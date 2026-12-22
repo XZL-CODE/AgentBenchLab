@@ -1,0 +1,5 @@
+research/bots/v5 对 research/rivals/alpha：32 局  胜 23  平 0  负 9  （占领大本营获胜 20，大本营失守 8）
+  research/bots/v5：出错 1 局，非法指令 0 条，单局最长思考 2.02s / 2.0s
+  research/rivals/alpha：出错 0 局，非法指令 0 条，单局最长思考 1.48s / 2.0s
+  种子 413：research/bots/v5 超时
+

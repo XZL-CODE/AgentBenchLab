@@ -1,0 +1,3 @@
+research/bots/v5 对 research/rivals/gamma：24 局  胜 20  平 0  负 4  （占领大本营获胜 17，大本营失守 3）
+  research/bots/v5：出错 0 局，非法指令 0 条，单局最长思考 1.59s / 2.0s
+  research/rivals/gamma：出错 0 局，非法指令 0 条，单局最长思考 1.41s / 2.0s

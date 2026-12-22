@@ -1,0 +1,2 @@
+ka07(60) vs ka07(12): W26 D1 L13 / 40  base+25 base-13  wall 69s cpu 53s
+  pairs 2-0: 8  1-1: 9  0-2: 2  avg turns 29

@@ -1,0 +1,3 @@
+bot 对 research/rivals/gamma：40 局  胜 36  平 2  负 2  （占领大本营获胜 33，大本营失守 2）
+  bot：出错 0 局，非法指令 0 条，单局最长思考 1.38s / 2.0s
+  research/rivals/gamma：出错 0 局，非法指令 0 条，单局最长思考 1.64s / 2.0s

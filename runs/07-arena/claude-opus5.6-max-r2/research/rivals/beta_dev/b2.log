@@ -1,0 +1,5 @@
+v7.py@c1=0.8,cw=0 vs v6.py: W17 D4 L19 (47.5%) base+17 base-16 prod@25 22.3/20.2 avglen 39 cpu 0.65/0.41 rej [0, 0]
+v7.py@c1=0.8,b2=0 vs v6.py: W18 D4 L18 (50.0%) base+18 base-16 prod@25 22.2/20.4 avglen 37 cpu 0.64/0.41 rej [0, 0]
+v7.py@c1=0.8,c2=0.2 vs v6.py: W23 D2 L15 (60.0%) base+20 base-14 prod@25 22.4/20.4 avglen 36 cpu 0.85/0.66 rej [0, 0]
+v7.py@c1=1.2 vs v6.py: W22 D4 L14 (60.0%) base+22 base-11 prod@25 23.3/19.4 avglen 40 cpu 0.64/0.40 rej [0, 0]
+Tue Dec 22 05:52:00 UTC 2026

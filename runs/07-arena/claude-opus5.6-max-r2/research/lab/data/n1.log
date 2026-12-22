@@ -1,0 +1,21 @@
+1 pop 0.775 0.599 0.462 ema 0.775 0.599 0.462 best 0.732 sig 0.549 t 34s
+2 pop 0.806 0.733 0.545 ema 0.780 0.619 0.474 best 0.791 sig 0.504 t 65s
+3 pop 0.705 0.770 0.528 ema 0.769 0.642 0.482 best 0.720 sig 0.471 t 91s
+4 pop 0.792 0.766 0.478 ema 0.772 0.660 0.482 best 0.779 sig 0.439 t 112s
+5 pop 0.823 0.746 0.566 ema 0.780 0.673 0.494 best 0.803 sig 0.406 t 122s
+6 pop 0.722 0.758 0.551 ema 0.771 0.686 0.503 best 0.732 sig 0.380 t 134s
+7 pop 0.815 0.830 0.515 ema 0.778 0.708 0.505 best 0.785 sig 0.358 t 157s
+8 pop 0.761 0.771 0.507 ema 0.775 0.717 0.505 best 0.767 sig 0.341 t 179s
+9 pop 0.683 0.794 0.517 ema 0.761 0.729 0.507 best 0.732 sig 0.329 t 217s
+10 pop 0.718 0.835 0.526 ema 0.755 0.745 0.510 best 0.774 sig 0.315 t 225s
+11 pop 0.757 0.827 0.546 ema 0.755 0.757 0.515 best 0.779 sig 0.300 t 233s
+12 pop 0.761 0.852 0.599 ema 0.756 0.771 0.528 best 0.821 sig 0.298 t 240s
+/home/user/07-arena/research/lab/tune4.py:19: RuntimeWarning: Mean of empty slice
+  srv.stdin.write(f"{lo_map} {cnt} {lam}\n" + "\n".join(line(x) for x in X) + "\n"); srv.stdin.flush(); R = np.array([[float(v) for v in srv.stdout.readline().split()] for _ in X]); f = R.mean(1) - 0.002 * (X ** 2).mean(1)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+Traceback (most recent call last):
+  File "/home/user/07-arena/research/lab/tune4.py", line 22, in <module>
+    r = R.mean(0); ema = r if ema is None else 0.85 * ema + 0.15 * r; g += 1; print(g, "pop", " ".join(f"{v:.3f}" for v in r), "ema", " ".join(f"{v:.3f}" for v in ema), f"best {f.max():.3f} sig {sig:.3f} t {time.time() - t0:.0f}s", flush=True); save(m, out)
+                                               ~~~~~~~~~~~^~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (3,) (0,) 
